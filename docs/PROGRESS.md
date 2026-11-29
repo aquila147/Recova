@@ -10,6 +10,11 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
   - `shared/rules/rules.v1.json`: every figure has `source` and `verifiedOn`; validated at load by a strict Zod schema (`web/src/calc/rules.ts`).
   - `web/src/calc/`: pure integer-cent modules, `medishieldLife.ts`, `integratedShieldPlan.ts`, `rider.ts`, `medisave.ts`, orchestrated by `waterfall.ts`. Output: gross bill, five segments that always sum to the bill (MediShield Life, IP, rider, MediSave, cash), every step with its working and the rule paths it used, plus plain-English assumptions whenever a policy value was missing.
   - `shared/fixtures/waterfall.cases.json`: 25 hand-worked cases shared by all platforms, including the AIA $200,000 case (new rider, panel: you pay $9,500, rider pays $13,650), legacy versus new rider, panel versus non-panel versus pre-authorised, private versus public, Citizen versus PR, day surgery, all three co-insurance bands, and MediSave limit and balance caps, rider design from purchase date (2025-12-15 legacy, 2026-04-01 new) and the user override. 101 tests pass.
+- **Phase 2: Data** (code done; the Firestore upload needs you, see below).
+  - `data/scripts/import-benchmarks.ts` (SheetJS) turns the MOH workbook into `shared/data/generated/benchmarks.json` (2,179 procedures with surgeon and anaesthetist ranges, 17 with hospital fee ranges, inpatient attendance fees) and `tosp-index.json` for search. Both are validated with Zod and rebuilt by `npm run data:build`, which `dev`, `build` and `check` run first.
+  - `data/raw/bills/*.json`: MOH 2023 median bills (overall and per hospital and ward) for 6 demo codes: SF836A haemorrhoidectomy, SB718K knee arthroscopy, SB808K meniscectomy, SL809L cataract, SB710S rotator cuff repair, SF702C colonoscopy. Each has private and public figures.
+  - `web/src/data/tospSearch.ts`: on-device search with everyday synonyms ("piles", "scope", "keyhole"), light stemming and one-typo tolerance. "knee scope" returns SB718K first; 29 of 30 everyday phrasings put a right code in the top 3 (97%; the miss is "hemorrhoid removal", which ranks the related anal-tag removal first).
+  - `data/scripts/upload.ts` writes `benchmarks/{tosp}`, `meta/benchmarks`, `bills/{tosp}` and `bills/{tosp}/hospitals/{id}` (2,303 documents; `--dry-run` runs in `npm run check`). `firestore.rules` lets signed-in clients read those collections and denies every client write. 124 tests pass.
 
 ## Decisions
 
@@ -29,12 +34,23 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - The MOH age 81+ deductibles exist on the CPF page but are not loaded: scope is ages 21 to 65.
 
 - All rules figures are now verified (2026-11-30); the schema rejects any figure without a `verifiedOn` date. Legacy rider 5% and $3,000 cite MOH plus Income; IP 10% co-insurance cites Mount Elizabeth as a typical default the policy value overrides.
+- Phase 2 data: MOH's workbook excludes GST while its bill pages and on-page benchmarks include it (9%); stored as published, with a `gstInclusive` flag, so Phase 5 must compare like with like.
+- Only single-TOSP benchmarks are imported; MOH's two multi-TOSP rows (combined upper GI endoscopy and colonoscopy) and the medical-condition benchmarks are out of scope for planned surgery. The paediatric age-split row SH808P is skipped with a warning.
+- No separate `tosp/{code}` collection: `benchmarks/{code}` already holds code, description and table, and the search index ships in the app bundle so it works offline.
+- Search ranking prefers procedures MOH publishes hospital benchmarks for (its "common" set) and ranks child-only procedures lower unless the query asks for them (Recova is for adults).
+- Firestore reads require a signed-in (anonymous) user. Tooling for the data scripts: tsx, SheetJS 0.20.3 from the SheetJS CDN (the npm registry copy is outdated and has known advisories), firebase-admin 13 (14 needs Node 22).
 - Approved for this scope; to show later as plain-English assumptions in the app's "How we calculated this" panel (Phase 5): ward versus surgical fee grouping, the $800 extra for the first two days, the rider cap only for panel or pre-authorised claims, and MediSave as one total limit.
 
-## Needs you (not blocking)
+## Needs you
 
+- **Upload the data to Firestore** (needs your Google login; the scripts are ready):
+  1. `gcloud auth application-default login` (or set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account key for recova-d0036; never commit it).
+  2. `npm run data:build`, then `npm run upload -w data`.
+  3. `npx firebase-tools login`, then `npx firebase-tools deploy --only firestore:rules`.
+  4. Optional: turn on App Check enforcement for Firestore in the console.
+- **MOH data licence (legal doubt).** MOH's Terms of Use (clause 11) forbid redistributing site content without written permission, unless it is a "Dataset" under the Singapore Open Data Licence; whether the fee-benchmark workbook counts is not stated. The workbook is already in the public repo (`data/raw/`, from the initial commit). Safe options: email moh_qsm@moh.gov.sg for permission, or remove the workbook from the repo and its history and ship only the import script plus the 6-procedure bill sample. The generated JSON is git-ignored either way.
 - The insurer-specific factors (for example the 85% non-panel pro-ration) are read from each user's policy, not the rules file.
 
 ## NEXT STEP
 
-Phase 2: import the MOH benchmarks Excel (`data/raw/moh-fee-benchmarks-2026-11-30.xlsx`) with `data/scripts/import-benchmarks.ts`, load bill data for 3 to 5 demo procedures into Firestore, and build the local TOSP fuzzy search ("knee scope" returns the right code in the top 3).
+Phase 3: privacy layer in `web/src/privacy/`: regex scrub (NRIC/FIN, phone, email, postcode, policy number), the T1 on-device name and diagnosis scrub (`ONLY_ON_DEVICE`), and `privacyGate.sendToCloud()` with a Zod allowlist schema and the receipt log. Done when a fixture full of fake personal data yields a gate payload with zero personal fields and a deliberately bad payload is blocked.
