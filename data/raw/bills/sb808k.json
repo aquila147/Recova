@@ -1,0 +1,67 @@
+{
+  "tospCode": "SB808K",
+  "source": "https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/cost-financing/tosp-sb808k-bill-information/",
+  "transcribedOn": "2026-11-30",
+  "period": "1 Jan 2023 to 31 Dec 2023, bills before insurance and MediSave, after subsidies",
+  "gstInclusive": true,
+  "overall": [
+    {
+      "setting": "public-day-subsidised",
+      "bill": {
+        "median": 3018,
+        "p25": 1600,
+        "p75": 3539
+      }
+    },
+    {
+      "setting": "public-day-unsubsidised",
+      "bill": {
+        "median": 8101,
+        "p25": 7616,
+        "p75": 9265
+      }
+    },
+    {
+      "setting": "public-ward-b2",
+      "bill": {
+        "median": 3758,
+        "p25": 2637,
+        "p75": 4341
+      }
+    },
+    {
+      "setting": "private-inpatient",
+      "bill": {
+        "median": 18855,
+        "p25": 14998,
+        "p75": 21257
+      }
+    }
+  ],
+  "hospitals": [
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 3018,
+        "p25": 1695,
+        "p75": 3452
+      }
+    },
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 8101,
+        "p25": 7616,
+        "p75": 9265
+      }
+    }
+  ]
+}

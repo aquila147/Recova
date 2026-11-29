@@ -1,0 +1,575 @@
+{
+  "tospCode": "SF702C",
+  "source": "https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/cost-financing/tosp-sf702c-bill-information/",
+  "transcribedOn": "2026-11-30",
+  "period": "1 Jan 2023 to 31 Dec 2023, bills before insurance and MediSave, after subsidies",
+  "gstInclusive": true,
+  "overall": [
+    {
+      "setting": "public-day-subsidised",
+      "bill": {
+        "median": 644,
+        "p25": 440,
+        "p75": 937
+      }
+    },
+    {
+      "setting": "public-day-unsubsidised",
+      "bill": {
+        "median": 1740,
+        "p25": 1645,
+        "p75": 2276
+      }
+    },
+    {
+      "setting": "private-day",
+      "bill": {
+        "median": 3241,
+        "p25": 2792,
+        "p75": 3827
+      }
+    },
+    {
+      "setting": "public-ward-b2",
+      "bill": {
+        "median": 2041,
+        "p25": 1413,
+        "p75": 2949
+      }
+    },
+    {
+      "setting": "public-ward-c",
+      "bill": {
+        "median": 1927,
+        "p25": 1215,
+        "p75": 3041
+      }
+    },
+    {
+      "setting": "public-ward-a",
+      "bill": {
+        "median": 6906,
+        "p25": 4398,
+        "p75": 10467
+      }
+    },
+    {
+      "setting": "public-ward-b1",
+      "bill": {
+        "median": 5666,
+        "p25": 4171,
+        "p75": 8340
+      }
+    },
+    {
+      "setting": "private-clinic",
+      "bill": {
+        "median": 3032,
+        "p25": 2596,
+        "p75": 3854
+      }
+    },
+    {
+      "setting": "private-inpatient",
+      "bill": {
+        "median": 8766,
+        "p25": 5891,
+        "p75": 12497
+      }
+    }
+  ],
+  "hospitals": [
+    {
+      "hospital": "Admiralty Medical Centre",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 491,
+        "p25": 301,
+        "p75": 729
+      }
+    },
+    {
+      "hospital": "Alexandra Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 556,
+        "p25": 407,
+        "p75": 887
+      }
+    },
+    {
+      "hospital": "Changi General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 680,
+        "p25": 422,
+        "p75": 897
+      }
+    },
+    {
+      "hospital": "Changi General Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 2270,
+        "p25": 2058,
+        "p75": 2422
+      }
+    },
+    {
+      "hospital": "Farrer Park Hospital",
+      "sector": "private",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 3430,
+        "p25": 3093,
+        "p75": 4014
+      }
+    },
+    {
+      "hospital": "Gleneagles Hospital",
+      "sector": "private",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 3526,
+        "p25": 3144,
+        "p75": 4116
+      }
+    },
+    {
+      "hospital": "Jurong Medical Centre",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 830,
+        "p25": 495,
+        "p75": 1123
+      }
+    },
+    {
+      "hospital": "KK Women's and Children's Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 966,
+        "p25": 611,
+        "p75": 1313
+      }
+    },
+    {
+      "hospital": "Khoo Teck Puat Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 544,
+        "p25": 301,
+        "p75": 729
+      }
+    },
+    {
+      "hospital": "Khoo Teck Puat Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 1599,
+        "p25": 1599,
+        "p75": 1867
+      }
+    },
+    {
+      "hospital": "Mount Alvernia Hospital",
+      "sector": "private",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 3403,
+        "p25": 2955,
+        "p75": 3965
+      }
+    },
+    {
+      "hospital": "Mount Elizabeth Hospital",
+      "sector": "private",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 3226,
+        "p25": 2797,
+        "p75": 3700
+      }
+    },
+    {
+      "hospital": "Mount Elizabeth Novena Hospital",
+      "sector": "private",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 3350,
+        "p25": 3020,
+        "p75": 3884
+      }
+    },
+    {
+      "hospital": "National Cancer Centre Singapore",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 481,
+        "p25": 316,
+        "p75": 968
+      }
+    },
+    {
+      "hospital": "Ng Teng Fong General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 784,
+        "p25": 454,
+        "p75": 1113
+      }
+    },
+    {
+      "hospital": "Ng Teng Fong General Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 2446,
+        "p25": 2335,
+        "p75": 2609
+      }
+    },
+    {
+      "hospital": "National University Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 662,
+        "p25": 434,
+        "p75": 897
+      }
+    },
+    {
+      "hospital": "National University Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 2695,
+        "p25": 2198,
+        "p75": 2695
+      }
+    },
+    {
+      "hospital": "Raffles Hospital",
+      "sector": "private",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 2724,
+        "p25": 2481,
+        "p75": 2868
+      }
+    },
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 726,
+        "p25": 448,
+        "p75": 998
+      }
+    },
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 1740,
+        "p25": 1645,
+        "p75": 1740
+      }
+    },
+    {
+      "hospital": "Sengkang General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 776,
+        "p25": 468,
+        "p75": 1092
+      }
+    },
+    {
+      "hospital": "Sengkang General Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 2574,
+        "p25": 2507,
+        "p75": 2598
+      }
+    },
+    {
+      "hospital": "Tan Tock Seng Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 528,
+        "p25": 351,
+        "p75": 663
+      }
+    },
+    {
+      "hospital": "Tan Tock Seng Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 1313,
+        "p25": 1270,
+        "p75": 1483
+      }
+    },
+    {
+      "hospital": "Changi General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "B2",
+      "averageLengthOfStayDays": 4.4,
+      "bill": {
+        "median": 1648,
+        "p25": 1267,
+        "p75": 2372
+      }
+    },
+    {
+      "hospital": "Changi General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "C",
+      "averageLengthOfStayDays": 5.7,
+      "bill": {
+        "median": 1825,
+        "p25": 1002,
+        "p75": 2707
+      }
+    },
+    {
+      "hospital": "Khoo Teck Puat Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "C",
+      "averageLengthOfStayDays": 6.3,
+      "bill": {
+        "median": 1869,
+        "p25": 1180,
+        "p75": 2464
+      }
+    },
+    {
+      "hospital": "Mount Elizabeth Novena Hospital",
+      "sector": "private",
+      "careSetting": "inpatient",
+      "ward": "1-bed",
+      "averageLengthOfStayDays": 1.8,
+      "bill": {
+        "median": 11347,
+        "p25": 8432,
+        "p75": 19518
+      }
+    },
+    {
+      "hospital": "Ng Teng Fong General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "C",
+      "averageLengthOfStayDays": 5.2,
+      "bill": {
+        "median": 1681,
+        "p25": 1100,
+        "p75": 2191
+      }
+    },
+    {
+      "hospital": "National University Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "B2",
+      "averageLengthOfStayDays": 3.5,
+      "bill": {
+        "median": 1865,
+        "p25": 1222,
+        "p75": 2584
+      }
+    },
+    {
+      "hospital": "National University Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "C",
+      "averageLengthOfStayDays": 5.9,
+      "bill": {
+        "median": 2122,
+        "p25": 1156,
+        "p75": 3403
+      }
+    },
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "B2",
+      "averageLengthOfStayDays": 6.4,
+      "bill": {
+        "median": 2209,
+        "p25": 1580,
+        "p75": 3205
+      }
+    },
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "C",
+      "averageLengthOfStayDays": 9.3,
+      "bill": {
+        "median": 2181,
+        "p25": 1549,
+        "p75": 3464
+      }
+    },
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "inpatient",
+      "ward": "A",
+      "averageLengthOfStayDays": 6.8,
+      "bill": {
+        "median": 8049,
+        "p25": 6861,
+        "p75": 16090
+      }
+    },
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "inpatient",
+      "ward": "B1",
+      "averageLengthOfStayDays": 4.6,
+      "bill": {
+        "median": 6352,
+        "p25": 5044,
+        "p75": 10199
+      }
+    },
+    {
+      "hospital": "Sengkang General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "B2",
+      "averageLengthOfStayDays": 2.8,
+      "bill": {
+        "median": 2158,
+        "p25": 1467,
+        "p75": 2550
+      }
+    },
+    {
+      "hospital": "Sengkang General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "C",
+      "averageLengthOfStayDays": 4.2,
+      "bill": {
+        "median": 1967,
+        "p25": 1519,
+        "p75": 2840
+      }
+    },
+    {
+      "hospital": "Tan Tock Seng Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "B2",
+      "averageLengthOfStayDays": 7.4,
+      "bill": {
+        "median": 1632,
+        "p25": 1141,
+        "p75": 3481
+      }
+    },
+    {
+      "hospital": "Tan Tock Seng Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "C",
+      "averageLengthOfStayDays": 11.3,
+      "bill": {
+        "median": 1899,
+        "p25": 1295,
+        "p75": 2622
+      }
+    },
+    {
+      "hospital": "Tan Tock Seng Hospital",
+      "sector": "public-unsubsidised",
+      "careSetting": "inpatient",
+      "ward": "A",
+      "averageLengthOfStayDays": 4.3,
+      "bill": {
+        "median": 5772,
+        "p25": 4370,
+        "p75": 7337
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "tospCode": "SB718K",
+  "source": "https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/cost-financing/tosp-sb718k-bill-information/",
+  "transcribedOn": "2026-11-30",
+  "period": "1 Jan 2023 to 31 Dec 2023, bills before insurance and MediSave, after subsidies",
+  "gstInclusive": true,
+  "overall": [
+    {
+      "setting": "public-day-subsidised",
+      "bill": {
+        "median": 2660,
+        "p25": 1990,
+        "p75": 3759
+      }
+    },
+    {
+      "setting": "public-day-unsubsidised",
+      "bill": {
+        "median": 7540,
+        "p25": 7245,
+        "p75": 9781
+      }
+    },
+    {
+      "setting": "private-day",
+      "bill": {
+        "median": 17502,
+        "p25": 16487,
+        "p75": 18754
+      }
+    },
+    {
+      "setting": "public-ward-b2",
+      "bill": {
+        "median": 2830,
+        "p25": 1933,
+        "p75": 4146
+      }
+    },
+    {
+      "setting": "public-ward-c",
+      "bill": {
+        "median": 3564,
+        "p25": 2446,
+        "p75": 5431
+      }
+    },
+    {
+      "setting": "public-ward-a",
+      "bill": {
+        "median": 9343,
+        "p25": 7997,
+        "p75": 10797
+      }
+    },
+    {
+      "setting": "private-clinic",
+      "bill": {
+        "median": 18217,
+        "p25": 15123,
+        "p75": 24493
+      }
+    },
+    {
+      "setting": "private-inpatient",
+      "bill": {
+        "median": 21430,
+        "p25": 19282,
+        "p75": 24617
+      }
+    }
+  ],
+  "hospitals": [
+    {
+      "hospital": "Gleneagles Hospital",
+      "sector": "private",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 17268,
+        "p25": 16493,
+        "p75": 18754
+      }
+    },
+    {
+      "hospital": "Ng Teng Fong General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 2561,
+        "p25": 1929,
+        "p75": 3943
+      }
+    },
+    {
+      "hospital": "Singapore General Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "day-surgery",
+      "ward": null,
+      "averageLengthOfStayDays": 1,
+      "bill": {
+        "median": 3006,
+        "p25": 2066,
+        "p75": 3810
+      }
+    },
+    {
+      "hospital": "Gleneagles Hospital",
+      "sector": "private",
+      "careSetting": "inpatient",
+      "ward": "1-bed",
+      "averageLengthOfStayDays": 1.1,
+      "bill": {
+        "median": 21456,
+        "p25": 19927,
+        "p75": 29188
+      }
+    },
+    {
+      "hospital": "KK Women's and Children's Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "C",
+      "averageLengthOfStayDays": 2.2,
+      "bill": {
+        "median": 2815,
+        "p25": 2024,
+        "p75": 3830
+      }
+    },
+    {
+      "hospital": "Mount Elizabeth Hospital",
+      "sector": "private",
+      "careSetting": "inpatient",
+      "ward": "1-bed",
+      "averageLengthOfStayDays": 1.2,
+      "bill": {
+        "median": 22208,
+        "p25": 21013,
+        "p75": 23478
+      }
+    },
+    {
+      "hospital": "Mount Elizabeth Hospital",
+      "sector": "private",
+      "careSetting": "inpatient",
+      "ward": "2-bed",
+      "averageLengthOfStayDays": 1.1,
+      "bill": {
+        "median": 21030,
+        "p25": 19081,
+        "p75": 26234
+      }
+    },
+    {
+      "hospital": "Mount Elizabeth Novena Hospital",
+      "sector": "private",
+      "careSetting": "inpatient",
+      "ward": "1-bed",
+      "averageLengthOfStayDays": 1.2,
+      "bill": {
+        "median": 22559,
+        "p25": 21520,
+        "p75": 25249
+      }
+    },
+    {
+      "hospital": "Tan Tock Seng Hospital",
+      "sector": "public-subsidised",
+      "careSetting": "inpatient",
+      "ward": "B2",
+      "averageLengthOfStayDays": 1.5,
+      "bill": {
+        "median": 3918,
+        "p25": 2232,
+        "p75": 4882
+      }
+    }
+  ]
+}
