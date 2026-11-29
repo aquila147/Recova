@@ -1,0 +1,17 @@
+{
+  "name": "recova",
+  "private": true,
+  "license": "Apache-2.0",
+  "workspaces": [
+    "web"
+  ],
+  "engines": {
+    "node": ">=20.16.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "check": "npm run check -w web",
+    "format": "npm run format -w web"
+  }
+}

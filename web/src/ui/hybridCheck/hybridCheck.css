@@ -1,0 +1,38 @@
+.check {
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.check dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.check dd {
+  margin: 0;
+}
+
+.check button {
+  min-height: 44px;
+  padding: 0 1rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.badge--on-device {
+  color: #0b5d4b;
+}
+
+.badge--cloud {
+  color: #3d4a5c;
+}
