@@ -1,0 +1,835 @@
+{
+  "description": "Waterfall fixtures shared by every platform. Inputs and expected amounts are in Singapore dollars.",
+  "rulesVersion": "1.0.0",
+  "cases": [
+    {
+      "name": "AIA $200,000, new rider, panel",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "new"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 13650,
+        "medisave": 0,
+        "cash": 9500,
+        "youPayBeforeMedisave": 9500
+      }
+    },
+    {
+      "name": "AIA $200,000, new rider, non-panel, no pre-authorisation (no cap)",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": false,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "new"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 9825,
+        "medisave": 0,
+        "cash": 13325,
+        "youPayBeforeMedisave": 13325
+      }
+    },
+    {
+      "name": "AIA $200,000, new rider, non-panel but pre-authorised (cap applies)",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": false,
+          "preAuthorised": true
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "new"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 13650,
+        "medisave": 0,
+        "cash": 9500,
+        "youPayBeforeMedisave": 9500
+      }
+    },
+    {
+      "name": "AIA $200,000, legacy rider, panel ($3,000 cap)",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "legacy"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 20150,
+        "medisave": 0,
+        "cash": 3000,
+        "youPayBeforeMedisave": 3000
+      }
+    },
+    {
+      "name": "AIA $200,000, legacy rider, non-panel (5% uncapped)",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": false,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "legacy"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 13150,
+        "medisave": 0,
+        "cash": 10000,
+        "youPayBeforeMedisave": 10000
+      }
+    },
+    {
+      "name": "AIA $200,000, no rider: deductible plus co-insurance is $23,150",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "none"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 0,
+        "medisave": 0,
+        "cash": 23150,
+        "youPayBeforeMedisave": 23150
+      }
+    },
+    {
+      "name": "AIA $200,000, no rider, MediSave up to its limits",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "none"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 0,
+        "medisave": 10750,
+        "cash": 12400,
+        "youPayBeforeMedisave": 23150
+      }
+    },
+    {
+      "name": "AIA $200,000, no rider, MediSave limited by a $2,000 balance",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 2000,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "none"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 0,
+        "medisave": 2000,
+        "cash": 21150,
+        "youPayBeforeMedisave": 23150
+      }
+    },
+    {
+      "name": "AIA $200,000, new rider, non-panel with an 85% insurer pro-ration",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": false,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": 0.85,
+          "rider": "new"
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 140064,
+        "rider": 8325,
+        "medisave": 0,
+        "cash": 41825,
+        "youPayBeforeMedisave": 41825
+      }
+    },
+    {
+      "name": "Public B2 ward, citizen, MediShield Life only",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "public-b2",
+          "days": 3,
+          "tospTable": "2A",
+          "charges": {
+            "hospital": 2400,
+            "surgeon": 900,
+            "anaesthetist": 300,
+            "attendance": 0
+          }
+        },
+        "coverage": {
+          "kind": "medishield-life-only"
+        }
+      },
+      "expected": {
+        "grossBill": 3600,
+        "medishieldLife": 594,
+        "integratedShieldPlan": 0,
+        "rider": 0,
+        "medisave": 3006,
+        "cash": 0,
+        "youPayBeforeMedisave": 3006
+      }
+    },
+    {
+      "name": "Public B2 ward, permanent resident, MediShield Life only",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "permanent-resident",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "public-b2",
+          "days": 3,
+          "tospTable": "2A",
+          "charges": {
+            "hospital": 2400,
+            "surgeon": 900,
+            "anaesthetist": 300,
+            "attendance": 0
+          }
+        },
+        "coverage": {
+          "kind": "medishield-life-only"
+        }
+      },
+      "expected": {
+        "grossBill": 3600,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 0,
+        "rider": 0,
+        "medisave": 3420,
+        "cash": 180,
+        "youPayBeforeMedisave": 3600
+      }
+    },
+    {
+      "name": "Private hospital, MediShield Life only (pro-rated to 16% and 10%)",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "private",
+          "days": 2,
+          "tospTable": "4A",
+          "charges": {
+            "hospital": 8000,
+            "surgeon": 6000,
+            "anaesthetist": 1500,
+            "attendance": 500
+          }
+        },
+        "coverage": {
+          "kind": "medishield-life-only"
+        }
+      },
+      "expected": {
+        "grossBill": 16000,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 0,
+        "rider": 0,
+        "medisave": 4640,
+        "cash": 11360,
+        "youPayBeforeMedisave": 16000
+      }
+    },
+    {
+      "name": "Private hospital, IP with private entitlement, no rider, policy values missing",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "private",
+          "days": 2,
+          "tospTable": "4A",
+          "charges": {
+            "hospital": 8000,
+            "surgeon": 6000,
+            "anaesthetist": 1500,
+            "attendance": 500
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": null,
+          "coInsuranceRate": null,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "none"
+        }
+      },
+      "expected": {
+        "grossBill": 16000,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 11250,
+        "rider": 0,
+        "medisave": 4640,
+        "cash": 110,
+        "youPayBeforeMedisave": 4750,
+        "assumptionCount": 2
+      }
+    },
+    {
+      "name": "Private hospital, IP with new rider, panel",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "private",
+          "days": 2,
+          "tospTable": "4A",
+          "charges": {
+            "hospital": 8000,
+            "surgeon": 6000,
+            "anaesthetist": 1500,
+            "attendance": 500
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "new"
+        }
+      },
+      "expected": {
+        "grossBill": 16000,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 11250,
+        "rider": 625,
+        "medisave": 4125,
+        "cash": 0,
+        "youPayBeforeMedisave": 4125
+      }
+    },
+    {
+      "name": "Private hospital, IP with legacy rider, panel",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "private",
+          "days": 2,
+          "tospTable": "4A",
+          "charges": {
+            "hospital": 8000,
+            "surgeon": 6000,
+            "anaesthetist": 1500,
+            "attendance": 500
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "legacy"
+        }
+      },
+      "expected": {
+        "grossBill": 16000,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 11250,
+        "rider": 3950,
+        "medisave": 800,
+        "cash": 0,
+        "youPayBeforeMedisave": 800
+      }
+    },
+    {
+      "name": "Public Class A ward, IP with Class A entitlement",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "public-a",
+          "days": 3,
+          "tospTable": "3A",
+          "charges": {
+            "hospital": 6000,
+            "surgeon": 3000,
+            "anaesthetist": 800,
+            "attendance": 200
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "public-a",
+          "deductible": null,
+          "coInsuranceRate": null,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "none"
+        }
+      },
+      "expected": {
+        "grossBill": 10000,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 5850,
+        "rider": 0,
+        "medisave": 4050,
+        "cash": 100,
+        "youPayBeforeMedisave": 4150,
+        "assumptionCount": 2
+      }
+    },
+    {
+      "name": "B1 plan used in a private hospital, 55% pro-ration from the policy",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "private",
+          "days": 2,
+          "tospTable": "4A",
+          "charges": {
+            "hospital": 8000,
+            "surgeon": 6000,
+            "anaesthetist": 1500,
+            "attendance": 500
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "public-b1",
+          "deductible": 2500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": 0.55,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "none"
+        }
+      },
+      "expected": {
+        "grossBill": 16000,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 5670,
+        "rider": 0,
+        "medisave": 4640,
+        "cash": 5690,
+        "youPayBeforeMedisave": 10330,
+        "assumptionCount": 0
+      }
+    },
+    {
+      "name": "B1 plan used in a private hospital, pro-ration missing from the policy",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "private",
+          "days": 2,
+          "tospTable": "4A",
+          "charges": {
+            "hospital": 8000,
+            "surgeon": 6000,
+            "anaesthetist": 1500,
+            "attendance": 500
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "public-b1",
+          "deductible": 2500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": "none"
+        }
+      },
+      "expected": {
+        "grossBill": 16000,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 12150,
+        "rider": 0,
+        "medisave": 3850,
+        "cash": 0,
+        "youPayBeforeMedisave": 3850,
+        "assumptionCount": 1
+      }
+    },
+    {
+      "name": "Private day surgery, MediShield Life only",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "day-private",
+          "days": 1,
+          "tospTable": "2B",
+          "charges": {
+            "hospital": 3000,
+            "surgeon": 2500,
+            "anaesthetist": 500,
+            "attendance": 0
+          }
+        },
+        "coverage": {
+          "kind": "medishield-life-only"
+        }
+      },
+      "expected": {
+        "grossBill": 6000,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 0,
+        "rider": 0,
+        "medisave": 1950,
+        "cash": 4050,
+        "youPayBeforeMedisave": 6000
+      }
+    },
+    {
+      "name": "Subsidised public day surgery, MediShield Life only",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": null,
+        "admission": {
+          "wardType": "day-public-subsidised",
+          "days": 1,
+          "tospTable": "2B",
+          "charges": {
+            "hospital": 1500,
+            "surgeon": 600,
+            "anaesthetist": 0,
+            "attendance": 0
+          }
+        },
+        "coverage": {
+          "kind": "medishield-life-only"
+        }
+      },
+      "expected": {
+        "grossBill": 2100,
+        "medishieldLife": 540,
+        "integratedShieldPlan": 0,
+        "rider": 0,
+        "medisave": 1560,
+        "cash": 0,
+        "youPayBeforeMedisave": 1560
+      }
+    },
+    {
+      "name": "Class C ward, 20 days, all three co-insurance bands, $3,000 MediSave balance",
+      "source": "Hand-worked from rules.v1.json",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 3000,
+        "admission": {
+          "wardType": "public-c",
+          "days": 20,
+          "tospTable": "6A",
+          "charges": {
+            "hospital": 20000,
+            "surgeon": 4000,
+            "anaesthetist": 0,
+            "attendance": 0
+          }
+        },
+        "coverage": {
+          "kind": "medishield-life-only"
+        }
+      },
+      "expected": {
+        "grossBill": 24000,
+        "medishieldLife": 18837.8,
+        "integratedShieldPlan": 0,
+        "rider": 0,
+        "medisave": 3000,
+        "cash": 2162.2,
+        "youPayBeforeMedisave": 5162.2
+      }
+    }
+  ]
+}
