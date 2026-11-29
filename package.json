@@ -3,15 +3,19 @@
   "private": true,
   "license": "Apache-2.0",
   "workspaces": [
-    "web"
+    "web",
+    "data"
   ],
   "engines": {
     "node": ">=20.16.0"
   },
   "scripts": {
+    "data:build": "npm run import:benchmarks -w data",
+    "predev": "npm run data:build",
     "dev": "npm run dev -w web",
+    "prebuild": "npm run data:build",
     "build": "npm run build -w web",
-    "check": "npm run check -w web",
-    "format": "npm run format -w web"
+    "check": "npm run data:build && npm run check -w data && npm run check -w web",
+    "format": "npm run format -w web && prettier --write data"
   }
 }

@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Generated from data/raw by npm run data:build
+shared/data/generated/
