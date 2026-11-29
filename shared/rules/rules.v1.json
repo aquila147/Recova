@@ -1,0 +1,287 @@
+{
+  "version": "1.0.0",
+  "currency": "SGD",
+  "medishieldLife": {
+    "deductible": {
+      "classC": {
+        "value": 2000,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Per policy year, age 80 and below (age next birthday)."
+      },
+      "classB": {
+        "value": 2500,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Class B2, B2+ and B1. Per policy year, age 80 and below."
+      },
+      "classA": {
+        "value": 3500,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Class A, including private hospitals. Per policy year, age 80 and below."
+      },
+      "daySurgery": {
+        "value": 1500,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Per policy year, age 80 and below."
+      }
+    },
+    "coInsurance": {
+      "firstBandRate": {
+        "value": 0.1,
+        "unit": "fraction",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "First $5,000 of the claimable amount, inclusive of the deductible."
+      },
+      "firstBandUpTo": {
+        "value": 5000,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30"
+      },
+      "secondBandRate": {
+        "value": 0.05,
+        "unit": "fraction",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Next $5,000 of the claimable amount."
+      },
+      "secondBandUpTo": {
+        "value": 10000,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30"
+      },
+      "aboveSecondBandRate": {
+        "value": 0.03,
+        "unit": "fraction",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Claimable amount above $10,000."
+      }
+    },
+    "proRation": {
+      "citizenWard": {
+        "values": {
+          "public-c": 1,
+          "public-b2": 1,
+          "public-b2plus": 1,
+          "public-b1": 0.34,
+          "public-a": 0.27,
+          "private": 0.16,
+          "day-public-subsidised": 1,
+          "day-public-unsubsidised": 0.33,
+          "day-private": 0.21
+        },
+        "unit": "fraction",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Pro-ration of ward (daily) charges, Singapore Citizens, admissions from 1 April 2025."
+      },
+      "citizenSurgical": {
+        "values": {
+          "public-c": 1,
+          "public-b2": 1,
+          "public-b2plus": 1,
+          "public-b1": 0.35,
+          "public-a": 0.25,
+          "private": 0.1,
+          "day-public-subsidised": 1,
+          "day-public-unsubsidised": 0.25,
+          "day-private": 0.15
+        },
+        "unit": "fraction",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Pro-ration of surgical charges, Singapore Citizens."
+      },
+      "permanentResidentWard": {
+        "values": {
+          "public-c": 0.5,
+          "public-b2": 0.5,
+          "public-b2plus": 0.5,
+          "public-b1": 0.29,
+          "public-a": 0.25,
+          "private": 0.16,
+          "day-public-subsidised": 0.54,
+          "day-public-unsubsidised": 0.33,
+          "day-private": 0.21
+        },
+        "unit": "fraction",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Pro-ration of ward (daily) charges, Permanent Residents."
+      },
+      "permanentResidentSurgical": {
+        "values": {
+          "public-c": 0.6,
+          "public-b2": 0.6,
+          "public-b2plus": 0.6,
+          "public-b1": 0.3,
+          "public-a": 0.25,
+          "private": 0.1,
+          "day-public-subsidised": 0.58,
+          "day-public-unsubsidised": 0.25,
+          "day-private": 0.15
+        },
+        "unit": "fraction",
+        "source": "https://www.cpf.gov.sg/member/annex/understand-medishield-life-payouts",
+        "verifiedOn": "2026-11-30",
+        "note": "Pro-ration of surgical charges, Permanent Residents."
+      }
+    },
+    "claimLimits": {
+      "normalWardPerDay": {
+        "value": 830,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/healthcare-financing/medishield-life/what-medishield-life-covers-you-for",
+        "verifiedOn": "2026-11-30",
+        "note": "Daily ward and treatment charges, normal ward, admissions from 1 June 2026."
+      },
+      "firstTwoDaysExtraPerDay": {
+        "value": 800,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/healthcare-financing/medishield-life/what-medishield-life-covers-you-for",
+        "verifiedOn": "2026-11-30",
+        "note": "Additional claim limit per day for the first two inpatient days."
+      },
+      "policyYear": {
+        "value": 200000,
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/healthcare-financing/medishield-life/what-medishield-life-covers-you-for",
+        "verifiedOn": "2026-11-30"
+      },
+      "surgicalByTospTable": {
+        "values": {
+          "1A": 240,
+          "1B": 420,
+          "1C": 490,
+          "2A": 760,
+          "2B": 1120,
+          "2C": 1120,
+          "3A": 1390,
+          "3B": 1740,
+          "3C": 1920,
+          "4A": 2310,
+          "4B": 2370,
+          "4C": 2460,
+          "5A": 2700,
+          "5B": 3270,
+          "5C": 3270,
+          "6A": 3540,
+          "6B": 3540,
+          "6C": 3540,
+          "7A": 3900,
+          "7B": 3900,
+          "7C": 3900
+        },
+        "unit": "SGD",
+        "source": "https://www.cpf.gov.sg/member/healthcare-financing/medishield-life/what-medishield-life-covers-you-for",
+        "verifiedOn": "2026-11-30",
+        "note": "Surgical operation claim limit per operation, by TOSP table, from 1 June 2026."
+      }
+    }
+  },
+  "integratedShieldPlan": {
+    "defaultCoInsuranceRate": {
+      "value": 0.1,
+      "unit": "fraction",
+      "source": "https://www.moh.gov.sg/managing-expenses/schemes-and-subsidies/integrated-shield-plans/",
+      "verifiedOn": null,
+      "note": "Typical flat IP co-insurance, used only when the policy does not state one. Not yet verified against the source page."
+    }
+  },
+  "rider": {
+    "newRiderPurchasedFrom": {
+      "value": "2025-11-27",
+      "unit": "date",
+      "source": "https://www.moh.gov.sg/newsroom/integrated-shield-plan-rider-framework/",
+      "verifiedOn": "2026-11-30",
+      "note": "Riders purchased on or after this date follow the new framework, which takes effect on 1 April 2026."
+    },
+    "newCoPaymentRate": {
+      "value": 0.05,
+      "unit": "fraction",
+      "source": "https://www.moh.gov.sg/newsroom/integrated-shield-plan-rider-framework/",
+      "verifiedOn": "2026-11-30",
+      "note": "New riders do not cover the minimum IP deductible; the co-payment is in addition to it."
+    },
+    "newCoPaymentCapPerYear": {
+      "value": 6000,
+      "unit": "SGD",
+      "source": "https://www.moh.gov.sg/newsroom/integrated-shield-plan-rider-framework/",
+      "verifiedOn": "2026-11-30",
+      "note": "Excludes the deductible. Applied to panel or pre-authorised claims as in the handover spec; MOH's page does not say whether non-panel claims are capped."
+    },
+    "legacyCoPaymentRate": {
+      "value": 0.05,
+      "unit": "fraction",
+      "source": "https://www.income.com.sg/health-insurance/incomeshield-standard-plan",
+      "verifiedOn": null,
+      "note": "Insurer-specific. The source page refused the connection on 2026-11-30."
+    },
+    "legacyCoPaymentCapPerYear": {
+      "value": 3000,
+      "unit": "SGD",
+      "source": "https://www.income.com.sg/health-insurance/incomeshield-standard-plan",
+      "verifiedOn": null,
+      "note": "Insurer-specific; panel or pre-authorised claims. The source page refused the connection on 2026-11-30."
+    }
+  },
+  "medisave": {
+    "inpatientFirstTwoDaysPerDay": {
+      "value": 1130,
+      "unit": "SGD",
+      "source": "https://www.cpf.gov.sg/member/healthcare-financing/using-your-medisave-savings/using-medisave-for-hospitalisation",
+      "verifiedOn": "2026-11-30"
+    },
+    "inpatientAfterTwoDaysPerDay": {
+      "value": 400,
+      "unit": "SGD",
+      "source": "https://www.cpf.gov.sg/member/healthcare-financing/using-your-medisave-savings/using-medisave-for-hospitalisation",
+      "verifiedOn": "2026-11-30"
+    },
+    "daySurgeryPerDay": {
+      "value": 830,
+      "unit": "SGD",
+      "source": "https://www.cpf.gov.sg/member/healthcare-financing/using-your-medisave-savings/using-medisave-for-hospitalisation",
+      "verifiedOn": "2026-11-30"
+    },
+    "surgicalByTospTable": {
+      "values": {
+        "1A": 240,
+        "1B": 420,
+        "1C": 490,
+        "2A": 760,
+        "2B": 1120,
+        "2C": 1120,
+        "3A": 1390,
+        "3B": 1740,
+        "3C": 1920,
+        "4A": 2380,
+        "4B": 2440,
+        "4C": 2540,
+        "5A": 2610,
+        "5B": 2660,
+        "5C": 2770,
+        "6A": 3260,
+        "6B": 3610,
+        "6C": 3960,
+        "7A": 4340,
+        "7B": 4830,
+        "7C": 5290
+      },
+      "unit": "SGD",
+      "source": "https://www.cpf.gov.sg/member/healthcare-financing/using-your-medisave-savings/using-medisave-for-hospitalisation",
+      "verifiedOn": "2026-11-30",
+      "note": "MediSave surgical withdrawal limit per operation, by TOSP table."
+    }
+  }
+}
