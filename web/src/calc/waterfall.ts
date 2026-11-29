@@ -62,7 +62,7 @@ function settleInsurance(input: WaterfallInput, grossBill: Cents): InsuranceOutc
   }
 
   const rider = calculateRider({
-    riderType: input.coverage.rider,
+    rider: input.coverage.rider,
     capApplies: input.claim.panelDoctor || input.claim.preAuthorised,
     claimable: plan.claimable,
     deductible: plan.deductible,
@@ -75,7 +75,7 @@ function settleInsurance(input: WaterfallInput, grossBill: Cents): InsuranceOutc
     integratedShieldPlan: insurerPays - medishieldLife.payout,
     rider: riderPays,
     steps: [...medishieldLife.steps, ...plan.steps, ...rider.steps],
-    assumptions,
+    assumptions: [...assumptions, ...rider.assumptions],
   };
 }
 

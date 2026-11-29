@@ -3,7 +3,8 @@ import type { RuleRef } from './steps';
 
 export interface RuleProvenance {
   source: string;
-  verifiedOn: string | null;
+  additionalSources?: string[] | undefined;
+  verifiedOn: string;
   note?: string | undefined;
 }
 

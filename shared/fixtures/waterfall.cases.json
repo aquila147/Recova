@@ -30,7 +30,10 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "new"
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": "new"
+          }
         }
       },
       "expected": {
@@ -71,7 +74,10 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "new"
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": "new"
+          }
         }
       },
       "expected": {
@@ -112,7 +118,10 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "new"
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": "new"
+          }
         }
       },
       "expected": {
@@ -153,7 +162,10 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "legacy"
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": "legacy"
+          }
         }
       },
       "expected": {
@@ -194,7 +206,10 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "legacy"
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": "legacy"
+          }
         }
       },
       "expected": {
@@ -235,7 +250,7 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "none"
+          "rider": null
         }
       },
       "expected": {
@@ -276,7 +291,7 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "none"
+          "rider": null
         }
       },
       "expected": {
@@ -317,7 +332,7 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "none"
+          "rider": null
         }
       },
       "expected": {
@@ -358,7 +373,10 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": 0.85,
-          "rider": "new"
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": "new"
+          }
         }
       },
       "expected": {
@@ -504,7 +522,7 @@
           "coInsuranceRate": null,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "none"
+          "rider": null
         }
       },
       "expected": {
@@ -546,7 +564,10 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "new"
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": "new"
+          }
         }
       },
       "expected": {
@@ -587,7 +608,10 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "legacy"
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": "legacy"
+          }
         }
       },
       "expected": {
@@ -628,7 +652,7 @@
           "coInsuranceRate": null,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "none"
+          "rider": null
         }
       },
       "expected": {
@@ -670,7 +694,7 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": 0.55,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "none"
+          "rider": null
         }
       },
       "expected": {
@@ -712,7 +736,7 @@
           "coInsuranceRate": 0.1,
           "outsideEntitlementProRation": null,
           "nonPanelWithoutPreAuthProRation": null,
-          "rider": "none"
+          "rider": null
         }
       },
       "expected": {
@@ -829,6 +853,186 @@
         "medisave": 3000,
         "cash": 2162.2,
         "youPayBeforeMedisave": 5162.2
+      }
+    },
+    {
+      "name": "AIA $200,000, rider bought 2025-12-15 counts as legacy",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance; rider design from MOH sale dates",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": {
+            "purchasedOn": "2025-12-15",
+            "riderDesign": null
+          }
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 20150,
+        "medisave": 0,
+        "cash": 3000,
+        "youPayBeforeMedisave": 3000,
+        "assumptionCount": 0
+      }
+    },
+    {
+      "name": "AIA $200,000, rider bought 2026-04-01 counts as new",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance; rider design from MOH sale dates",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": {
+            "purchasedOn": "2026-04-01",
+            "riderDesign": null
+          }
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 13650,
+        "medisave": 0,
+        "cash": 9500,
+        "youPayBeforeMedisave": 9500,
+        "assumptionCount": 0
+      }
+    },
+    {
+      "name": "AIA $200,000, rider bought 2025-12-15 but user says new design (switched)",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance; rider design from MOH sale dates",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": {
+            "purchasedOn": "2025-12-15",
+            "riderDesign": "new"
+          }
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 13650,
+        "medisave": 0,
+        "cash": 9500,
+        "youPayBeforeMedisave": 9500,
+        "assumptionCount": 0
+      }
+    },
+    {
+      "name": "AIA $200,000, rider with no date or design is assumed legacy",
+      "source": "AIA worked example in docs/HANDOVER.md: $200,000 bill, $3,500 deductible, 10% co-insurance; rider design from MOH sale dates",
+      "input": {
+        "residency": "citizen",
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": false
+        },
+        "medisaveBalance": 0,
+        "admission": {
+          "wardType": "private",
+          "days": 10,
+          "tospTable": "7C",
+          "charges": {
+            "hospital": 150000,
+            "surgeon": 40000,
+            "anaesthetist": 8000,
+            "attendance": 2000
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": null,
+          "rider": {
+            "purchasedOn": null,
+            "riderDesign": null
+          }
+        }
+      },
+      "expected": {
+        "grossBill": 200000,
+        "medishieldLife": 9786,
+        "integratedShieldPlan": 167064,
+        "rider": 20150,
+        "medisave": 0,
+        "cash": 3000,
+        "youPayBeforeMedisave": 3000,
+        "assumptionCount": 1
       }
     }
   ]

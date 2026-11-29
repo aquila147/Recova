@@ -9,7 +9,7 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - **Phase 1: Rules and calculator.**
   - `shared/rules/rules.v1.json`: every figure has `source` and `verifiedOn`; validated at load by a strict Zod schema (`web/src/calc/rules.ts`).
   - `web/src/calc/`: pure integer-cent modules, `medishieldLife.ts`, `integratedShieldPlan.ts`, `rider.ts`, `medisave.ts`, orchestrated by `waterfall.ts`. Output: gross bill, five segments that always sum to the bill (MediShield Life, IP, rider, MediSave, cash), every step with its working and the rule paths it used, plus plain-English assumptions whenever a policy value was missing.
-  - `shared/fixtures/waterfall.cases.json`: 21 hand-worked cases shared by all platforms, including the AIA $200,000 case (new rider, panel: you pay $9,500, rider pays $13,650), legacy versus new rider, panel versus non-panel versus pre-authorised, private versus public, Citizen versus PR, day surgery, all three co-insurance bands, and MediSave limit and balance caps. 82 tests pass.
+  - `shared/fixtures/waterfall.cases.json`: 25 hand-worked cases shared by all platforms, including the AIA $200,000 case (new rider, panel: you pay $9,500, rider pays $13,650), legacy versus new rider, panel versus non-panel versus pre-authorised, private versus public, Citizen versus PR, day surgery, all three co-insurance bands, and MediSave limit and balance caps, rider design from purchase date (2025-12-15 legacy, 2026-04-01 new) and the user override. 101 tests pass.
 
 ## Decisions
 
@@ -24,13 +24,15 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - The IP pays "as charged", pro-rated only by factors the policy states (ward above entitlement; non-panel without pre-authorisation). A missing factor means none is applied, and the result says so in `assumptions`.
 - The IP payout is never below what MediShield Life alone would pay. The waterfall shows MediShield Life's share as its own segment and the IP's extra on top.
 - Rider co-payment: legacy = 5% of the claimable bill; new = 5% of the claimable bill above the deductible, plus the deductible. The cap ($3,000 legacy, $6,000 new) applies only to panel or pre-authorised claims; otherwise 5% is uncapped. One admission per policy year (no carry-over of caps or deductibles yet).
-- New versus legacy rider: MOH says riders bought **on or after 27 Nov 2025** follow the new rules (effective 1 Apr 2026). The handover said "before 1 April 2026"; I followed MOH. `riderTypeFromPurchaseDate()` uses the cutoff from the rules file.
+- Rider design (fixed after Phase 1 review, per MOH's new-requirements page): a rider is **new-design only if bought on or after 2026-04-01**; anything sold up to 31 Mar 2026 is existing-design (legacy), including riders bought from 27 Nov 2025 (they switch only at the first renewal after 1 Apr 2028). The optional user answer `riderDesign: "legacy" | "new"` wins over the date (for example after a switch). If neither date nor design is known, the engine assumes legacy, because new-design riders have only been sold since April 2026, and lists that in `assumptions`.
 - MediSave pays your share up to the hospital daily limit plus the TOSP surgical limit, and the balance if known; it is not split per charge category.
 - The MOH age 81+ deductibles exist on the CPF page but are not loaded: scope is ages 21 to 65.
 
+- All rules figures are now verified (2026-11-30); the schema rejects any figure without a `verifiedOn` date. Legacy rider 5% and $3,000 cite MOH plus Income; IP 10% co-insurance cites Mount Elizabeth as a typical default the policy value overrides.
+- Approved for this scope; to show later as plain-English assumptions in the app's "How we calculated this" panel (Phase 5): ward versus surgical fee grouping, the $800 extra for the first two days, the rider cap only for panel or pre-authorised claims, and MediSave as one total limit.
+
 ## Needs you (not blocking)
 
-- Three figures could not be verified on 2026-11-30 and have `verifiedOn: null`: IP default co-insurance 10%, legacy rider co-payment 5%, legacy rider cap $3,000 (the Income page refused automated access). Please check them in a browser before demo day.
 - The insurer-specific factors (for example the 85% non-panel pro-ration) are read from each user's policy, not the rules file.
 
 ## NEXT STEP

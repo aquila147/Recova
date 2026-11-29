@@ -9,8 +9,9 @@ import { WARD_TYPES } from './wards';
 
 const provenance = {
   source: z.url(),
-  // null marks a figure whose source page could not be checked yet; tests list them.
-  verifiedOn: z.iso.date().nullable(),
+  additionalSources: z.array(z.url()).optional(),
+  // Every figure must have been checked against its source; an unchecked one fails to load.
+  verifiedOn: z.iso.date(),
   note: z.string().optional(),
 };
 
@@ -70,7 +71,7 @@ export const rulesSchema = z.strictObject({
     defaultCoInsuranceRate: rateFigure,
   }),
   rider: z.strictObject({
-    newRiderPurchasedFrom: dateFigure,
+    newRiderSoldFrom: dateFigure,
     newCoPaymentRate: rateFigure,
     newCoPaymentCapPerYear: moneyFigure,
     legacyCoPaymentRate: rateFigure,

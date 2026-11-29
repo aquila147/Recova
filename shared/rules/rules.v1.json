@@ -193,46 +193,52 @@
     "defaultCoInsuranceRate": {
       "value": 0.1,
       "unit": "fraction",
-      "source": "https://www.moh.gov.sg/managing-expenses/schemes-and-subsidies/integrated-shield-plans/",
-      "verifiedOn": null,
-      "note": "Typical flat IP co-insurance, used only when the policy does not state one. Not yet verified against the source page."
+      "source": "https://www.mountelizabeth.com.sg/cost-financing/integrated-shield-plan",
+      "verifiedOn": "2026-11-30",
+      "note": "Typical default (\"typically 10%\"). The co-insurance on the user’s own policy always overrides it."
     }
   },
   "rider": {
-    "newRiderPurchasedFrom": {
-      "value": "2025-11-27",
+    "newRiderSoldFrom": {
+      "value": "2026-04-01",
       "unit": "date",
-      "source": "https://www.moh.gov.sg/newsroom/integrated-shield-plan-rider-framework/",
+      "source": "https://www.moh.gov.sg/newsroom/new-requirements-for-integrated-shield-plan-riders-to-strengthen-sustainability-of-private-health-insurance-and-address-rising-healthcare-costs/",
       "verifiedOn": "2026-11-30",
-      "note": "Riders purchased on or after this date follow the new framework, which takes effect on 1 April 2026."
+      "note": "New-design (compliant) riders are sold from this date. Riders sold up to 31 Mar 2026 are existing-design; those bought from 27 Nov 2025 move to a compliant rider only at the first renewal after 1 Apr 2028."
     },
     "newCoPaymentRate": {
       "value": 0.05,
       "unit": "fraction",
-      "source": "https://www.moh.gov.sg/newsroom/integrated-shield-plan-rider-framework/",
+      "source": "https://www.moh.gov.sg/newsroom/new-requirements-for-integrated-shield-plan-riders-to-strengthen-sustainability-of-private-health-insurance-and-address-rising-healthcare-costs/",
       "verifiedOn": "2026-11-30",
       "note": "New riders do not cover the minimum IP deductible; the co-payment is in addition to it."
     },
     "newCoPaymentCapPerYear": {
       "value": 6000,
       "unit": "SGD",
-      "source": "https://www.moh.gov.sg/newsroom/integrated-shield-plan-rider-framework/",
+      "source": "https://www.moh.gov.sg/newsroom/new-requirements-for-integrated-shield-plan-riders-to-strengthen-sustainability-of-private-health-insurance-and-address-rising-healthcare-costs/",
       "verifiedOn": "2026-11-30",
       "note": "Excludes the deductible. Applied to panel or pre-authorised claims as in the handover spec; MOH's page does not say whether non-panel claims are capped."
     },
     "legacyCoPaymentRate": {
       "value": 0.05,
       "unit": "fraction",
-      "source": "https://www.income.com.sg/health-insurance/incomeshield-standard-plan",
-      "verifiedOn": null,
-      "note": "Insurer-specific. The source page refused the connection on 2026-11-30."
+      "source": "https://www.moh.gov.sg/newsroom/new-requirements-for-integrated-shield-plan-riders-to-strengthen-sustainability-of-private-health-insurance-and-address-rising-healthcare-costs/",
+      "additionalSources": [
+        "https://www.income.com.sg/health-insurance/incomeshield-standard-plan"
+      ],
+      "verifiedOn": "2026-11-30",
+      "note": "Existing-design riders: the 5% minimum co-payment is unchanged."
     },
     "legacyCoPaymentCapPerYear": {
       "value": 3000,
       "unit": "SGD",
-      "source": "https://www.income.com.sg/health-insurance/incomeshield-standard-plan",
-      "verifiedOn": null,
-      "note": "Insurer-specific; panel or pre-authorised claims. The source page refused the connection on 2026-11-30."
+      "source": "https://www.moh.gov.sg/newsroom/new-requirements-for-integrated-shield-plan-riders-to-strengthen-sustainability-of-private-health-insurance-and-address-rising-healthcare-costs/",
+      "additionalSources": [
+        "https://www.income.com.sg/health-insurance/incomeshield-standard-plan"
+      ],
+      "verifiedOn": "2026-11-30",
+      "note": "Existing-design riders: $3,000 yearly co-payment cap set in 2018, for panel or pre-authorised claims."
     }
   },
   "medisave": {

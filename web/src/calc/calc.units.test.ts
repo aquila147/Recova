@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { medishieldLifeCoInsurance } from './medishieldLife';
 import { dollarsToCents } from './money';
-import { calculateRider, riderTypeFromPurchaseDate } from './rider';
+import { calculateRider, resolveRiderDesign, riderDesignFromPurchaseDate } from './rider';
 import { resolveRuleRef } from './ruleRefs';
 import { rules } from './rules';
 import { formatDollars } from './steps';
@@ -33,8 +33,11 @@ describe('calculateRider', () => {
     coInsurance: dollarsToCents(19650),
   };
 
+  const newDesign = { purchasedOn: null, riderDesign: 'new' as const };
+  const legacyDesign = { purchasedOn: null, riderDesign: 'legacy' as const };
+
   it('reproduces the AIA example: new rider, panel claim, you pay $9,500 and the rider $13,650', () => {
-    const result = calculateRider({ ...aia, riderType: 'new', capApplies: true });
+    const result = calculateRider({ ...aia, rider: newDesign, capApplies: true });
     expect(result.youPay).toBe(dollarsToCents(9500));
     expect(result.riderPays).toBe(dollarsToCents(13650));
   });
@@ -44,36 +47,52 @@ describe('calculateRider', () => {
     const result = calculateRider({
       ...small,
       coInsurance: dollarsToCents(50),
-      riderType: 'legacy',
+      rider: legacyDesign,
       capApplies: true,
     });
     expect(result.youPay).toBe(dollarsToCents(200));
     expect(result.riderPays).toBe(dollarsToCents(3350));
   });
+
+  it('pays nothing without a rider', () => {
+    const result = calculateRider({ ...aia, rider: null, capApplies: true });
+    expect(result.riderPays).toBe(0);
+    expect(result.youPay).toBe(dollarsToCents(23150));
+  });
 });
 
-describe('riderTypeFromPurchaseDate', () => {
-  it('treats riders bought before 27 November 2025 as legacy', () => {
-    expect(riderTypeFromPurchaseDate('2025-11-26')).toBe('legacy');
+describe('rider design', () => {
+  it('treats riders bought up to 31 March 2026 as legacy, including those from 27 November 2025', () => {
+    expect(riderDesignFromPurchaseDate('2025-11-26')).toBe('legacy');
+    expect(riderDesignFromPurchaseDate('2025-12-15')).toBe('legacy');
+    expect(riderDesignFromPurchaseDate('2026-03-31')).toBe('legacy');
   });
 
-  it('treats riders bought on or after 27 November 2025 as new', () => {
-    expect(riderTypeFromPurchaseDate('2025-11-27')).toBe('new');
-    expect(riderTypeFromPurchaseDate('2026-04-01')).toBe('new');
+  it('treats riders bought on or after 1 April 2026 as new', () => {
+    expect(riderDesignFromPurchaseDate('2026-04-01')).toBe('new');
+  });
+
+  it("lets the user's own answer win over the purchase date", () => {
+    expect(resolveRiderDesign({ purchasedOn: '2025-12-15', riderDesign: 'new' })).toMatchObject({
+      design: 'new',
+      assumed: false,
+    });
+  });
+
+  it('assumes legacy, and says so, when neither date nor design is known', () => {
+    expect(resolveRiderDesign({ purchasedOn: null, riderDesign: null })).toMatchObject({
+      design: 'legacy',
+      assumed: true,
+    });
   });
 });
 
 describe('rules.v1.json', () => {
-  it('lists exactly the figures still waiting for a source check', () => {
-    const unverified = [
-      'integratedShieldPlan.defaultCoInsuranceRate',
-      'rider.legacyCoPaymentRate',
-      'rider.legacyCoPaymentCapPerYear',
-    ];
-    for (const ref of unverified) {
-      expect(resolveRuleRef(ref)?.verifiedOn).toBeNull();
-    }
-    expect(resolveRuleRef('medishieldLife.deductible.classA')?.verifiedOn).toBe('2026-11-30');
+  it('has every figure verified against its source', () => {
+    const dates = JSON.stringify(rules).match(/"verifiedOn":"[^"]+"/g) ?? [];
+    const sources = JSON.stringify(rules).match(/"source":"[^"]+"/g) ?? [];
+    expect(dates).toHaveLength(sources.length);
+    expect(resolveRuleRef('rider.legacyCoPaymentCapPerYear')?.verifiedOn).toBe('2026-11-30');
   });
 
   it('cites an https source for every figure', () => {

@@ -5,8 +5,16 @@ import { WARD_ENTITLEMENTS, WARD_TYPES } from './wards';
 const dollars = z.number().nonnegative();
 const rate = z.number().min(0).max(1);
 
-export const RIDER_TYPES = ['none', 'legacy', 'new'] as const;
-export type RiderType = (typeof RIDER_TYPES)[number];
+export const RIDER_DESIGNS = ['legacy', 'new'] as const;
+export type RiderDesign = (typeof RIDER_DESIGNS)[number];
+
+const riderSchema = z.strictObject({
+  /** From the policy schedule; decides the design when the user has not said. */
+  purchasedOn: z.iso.date().nullable(),
+  /** The user's own answer, for example after switching riders. Wins over the date. */
+  riderDesign: z.enum(RIDER_DESIGNS).nullable(),
+});
+export type RiderDetails = z.infer<typeof riderSchema>;
 
 const integratedShieldPlanSchema = z.strictObject({
   kind: z.literal('integrated-shield-plan'),
@@ -19,7 +27,8 @@ const integratedShieldPlanSchema = z.strictObject({
   outsideEntitlementProRation: rate.nullable(),
   /** Share of the bill the plan pays for a non-panel doctor without pre-authorisation. */
   nonPanelWithoutPreAuthProRation: rate.nullable(),
-  rider: z.enum(RIDER_TYPES),
+  /** Null when there is no rider. */
+  rider: riderSchema.nullable(),
 });
 
 export const waterfallInputSchema = z.strictObject({
