@@ -2,16 +2,18 @@
 
 Recova: see what you'll really pay, before you go in. A privacy-first hybrid AI app that reads your Singapore health insurance policy and hospital quote on-device and estimates your true out-of-pocket cost. Built with Firebase AI Logic for #BuildHybridAI 2026. Independent tool; not affiliated with CPF, MOH or any insurer.
 
-> Status: Phase 2 (data) done; progress and decisions in [docs/PROGRESS.md](docs/PROGRESS.md). The full spec is in [docs/HANDOVER.md](docs/HANDOVER.md).
+> Status: Phase 3 (privacy layer) done; progress and decisions in [docs/PROGRESS.md](docs/PROGRESS.md). The full spec is in [docs/HANDOVER.md](docs/HANDOVER.md).
 
 ## Where Firebase AI Logic runs
 
-| File                                                               | What it does                                                                     |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| [web/src/firebase.ts](web/src/firebase.ts)                         | The one Firebase init: App Check, Anonymous Auth, `getAI` with `GoogleAIBackend` |
-| [web/src/ai/hybridModel.ts](web/src/ai/hybridModel.ts)             | `getGenerativeModel` with hybrid `InferenceMode`, on-device model download       |
-| [web/src/ai/tasks/helloHybrid.ts](web/src/ai/tasks/helloHybrid.ts) | Phase 0 smoke test in `PREFER_ON_DEVICE` mode                                    |
-| [web/src/ai/inferenceLabel.ts](web/src/ai/inferenceLabel.ts)       | Maps `inferenceSource` to the On-device / Cloud badge shown on every AI result   |
+| File                                                                           | What it does                                                                     |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| [web/src/firebase.ts](web/src/firebase.ts)                                     | The one Firebase init: App Check, Anonymous Auth, `getAI` with `GoogleAIBackend` |
+| [web/src/ai/hybridModel.ts](web/src/ai/hybridModel.ts)                         | `getGenerativeModel` with hybrid `InferenceMode`, on-device model download       |
+| [web/src/ai/tasks/helloHybrid.ts](web/src/ai/tasks/helloHybrid.ts)             | Phase 0 smoke test in `PREFER_ON_DEVICE` mode                                    |
+| [web/src/ai/inferenceLabel.ts](web/src/ai/inferenceLabel.ts)                   | Maps `inferenceSource` to the On-device / Cloud badge shown on every AI result   |
+| [web/src/ai/tasks/scrubPersonalData.ts](web/src/ai/tasks/scrubPersonalData.ts) | T1 personal-data scrub, `ONLY_ON_DEVICE`                                         |
+| [web/src/privacy/privacyGate.ts](web/src/privacy/privacyGate.ts)               | `sendToCloud()`: the only path to the cloud (allowlist schema, re-scan, receipt) |
 
 ## Run it locally
 

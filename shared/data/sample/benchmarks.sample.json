@@ -12,10 +12,7 @@
       "description": "Knee, Arthroscopy, Knee Ligament Reconstruction (1 Or More)",
       "footnote": null,
       "table": "5C",
-      "bodyParts": [
-        "Knee",
-        "Ligament"
-      ],
+      "bodyParts": ["Knee", "Ligament"],
       "anatomicalSystem": "MSK",
       "surgeon": {
         "min": 7500,
@@ -32,10 +29,7 @@
       "description": "Shoulder, Shoulder Soft Tissue Injury, Decompression With Cuff Repair",
       "footnote": null,
       "table": "5B",
-      "bodyParts": [
-        "Shoulder",
-        "Joint"
-      ],
+      "bodyParts": ["Shoulder", "Joint"],
       "anatomicalSystem": "MSK",
       "surgeon": {
         "min": 9700,
@@ -63,10 +57,7 @@
       "description": "Shoulder, Shoulder Soft Tissue Injury, Decompression With Cuff Repair & Excision Of Distal Clavicle",
       "footnote": null,
       "table": "5C",
-      "bodyParts": [
-        "Shoulder",
-        "Bone"
-      ],
+      "bodyParts": ["Shoulder", "Bone"],
       "anatomicalSystem": "MSK",
       "surgeon": {
         "min": 9600,
@@ -83,10 +74,7 @@
       "description": "Knee, Meniscus/Cartilage, MIS Meniscal Repair",
       "footnote": null,
       "table": "5A",
-      "bodyParts": [
-        "Knee",
-        "Joint"
-      ],
+      "bodyParts": ["Knee", "Joint"],
       "anatomicalSystem": "MSK",
       "surgeon": {
         "min": 7200,
@@ -103,10 +91,7 @@
       "description": "Knee, Therapeutic Arthroscopy, With/Without Synovectomy",
       "footnote": null,
       "table": "4A",
-      "bodyParts": [
-        "Knee",
-        "Joint"
-      ],
+      "bodyParts": ["Knee", "Joint"],
       "anatomicalSystem": "MSK",
       "surgeon": {
         "min": 6400,
@@ -123,10 +108,7 @@
       "description": "Knee, Various Lesions, Meniscectomy With/Without Arthroscopy",
       "footnote": null,
       "table": "4A",
-      "bodyParts": [
-        "Knee",
-        "Joint"
-      ],
+      "bodyParts": ["Knee", "Joint"],
       "anatomicalSystem": "MSK",
       "surgeon": {
         "min": 5400,
@@ -143,9 +125,7 @@
       "description": "Colon, Colonoscopy, Fibreoptic With/Without Biopsy",
       "footnote": null,
       "table": "2C",
-      "bodyParts": [
-        "Intestine"
-      ],
+      "bodyParts": ["Intestine"],
       "anatomicalSystem": "Digestive",
       "surgeon": {
         "min": 1200,
@@ -173,9 +153,7 @@
       "description": "Colon, Colonoscopy (Screening), Fibreoptic With/Without Biopsy",
       "footnote": null,
       "table": "2C",
-      "bodyParts": [
-        "Colon"
-      ],
+      "bodyParts": ["Colon"],
       "anatomicalSystem": "Digestive",
       "surgeon": {
         "min": 1200,
@@ -192,9 +170,7 @@
       "description": "Colon, Colonoscopy, Fibreoptic With Removal Of Polyp(s) (Single Or Multiple Less Than 1cm), With/Without Haemostasis",
       "footnote": "To Allow Repeat Procedures For Remnant Polyps To Be Coded Under SF704C (With Polypectomy) Or SF702C (If No Other Procedure Done). Haemostasis Includes Adrenaline Injection, Clip(s) Application, Argon Plasma Coagulation, And Haemospray.",
       "table": "3A",
-      "bodyParts": [
-        "Colon"
-      ],
+      "bodyParts": ["Colon"],
       "anatomicalSystem": "Digestive",
       "surgeon": {
         "min": 1700,
@@ -211,9 +187,7 @@
       "description": "Colon, Colonoscopy (Screening), Fibreoptic With Removal Of Polyp(s) (Single Or Multiple Less Than 1cm), With/Without Haemostasis",
       "footnote": "Haemostasis Includes Adrenaline Injection, Clip(s) Application, Argon Plasma Coagulation, And Haemospray.",
       "table": "3A",
-      "bodyParts": [
-        "Colon"
-      ],
+      "bodyParts": ["Colon"],
       "anatomicalSystem": "Digestive",
       "surgeon": {
         "min": 1700,
@@ -230,9 +204,7 @@
       "description": "Anus, Haemorrhoids, Transanal Haemorrhoidal Dearterialisation (THD)",
       "footnote": null,
       "table": "2C",
-      "bodyParts": [
-        "Anus"
-      ],
+      "bodyParts": ["Anus"],
       "anatomicalSystem": "Digestive",
       "surgeon": {
         "min": 2200,
@@ -249,9 +221,7 @@
       "description": "Anus, Haemorrhoids, Haemorrhoidectomy With Or Without Sigmoidoscopy",
       "footnote": null,
       "table": "2C",
-      "bodyParts": [
-        "Anus"
-      ],
+      "bodyParts": ["Anus"],
       "anatomicalSystem": "Digestive",
       "surgeon": {
         "min": 3000,
@@ -289,9 +259,7 @@
       "description": "Anus, Haemorrhoids, Stapled Haemorrhoidectomy",
       "footnote": null,
       "table": "3A",
-      "bodyParts": [
-        "Anus"
-      ],
+      "bodyParts": ["Anus"],
       "anatomicalSystem": "Digestive",
       "surgeon": {
         "min": 3400,
@@ -329,9 +297,7 @@
       "description": "Lens, Cataract, Extraction With Intra-Ocular Lens Implant (Bilateral)",
       "footnote": null,
       "table": "5A",
-      "bodyParts": [
-        "Eye"
-      ],
+      "bodyParts": ["Eye"],
       "anatomicalSystem": "Eye",
       "surgeon": {
         "min": 4800,
@@ -359,9 +325,7 @@
       "description": "Lens, Cataract, Extraction With Intra-Ocular Lens Implant (Unilateral Left)",
       "footnote": null,
       "table": "4A",
-      "bodyParts": [
-        "Eye"
-      ],
+      "bodyParts": ["Eye"],
       "anatomicalSystem": "Eye",
       "surgeon": {
         "min": 2900,
@@ -389,9 +353,7 @@
       "description": "Lens, Cataract, Extraction With Intra-Ocular Lens Implant (Unilateral Right)",
       "footnote": null,
       "table": "4A",
-      "bodyParts": [
-        "Eye"
-      ],
+      "bodyParts": ["Eye"],
       "anatomicalSystem": "Eye",
       "surgeon": {
         "min": 2900,

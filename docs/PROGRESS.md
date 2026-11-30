@@ -22,6 +22,14 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
   - Data sources: `benchmarkRepository.ts` reads Firestore when signed in, then the full bundled data if the build had the workbook, then the committed 16-procedure sample (`shared/data/sample/benchmarks.sample.json`). Each lookup reports its source and any fallback reason. Tests cover the sample-only path, and the 30-phrasing search test runs only when the full data is present.
   - `upload.ts` uses Application Default Credentials (`GOOGLE_APPLICATION_CREDENTIALS` or gcloud), prints only which kind, and redacts the key path (every slash form and parent folder), file name and key contents from errors. `*-firebase-adminsdk-*.json` is git-ignored.
 
+- **Phase 3: Privacy layer** (`web/src/privacy/`).
+  - `regexScrub.ts`: labelled names, addresses, dates of birth, diagnoses and policy numbers, plus NRIC/FIN (also spaced and masked), SG phones, emails, postcodes and unlabelled policy-style IDs. Each becomes a placeholder such as `[NRIC_1]`; the originals stay in an in-memory vault for on-device letter filling (T7). The same value always gets the same placeholder across documents.
+  - `onDeviceScrub.ts` + `ai/tasks/scrubPersonalData.ts` (T1, `ONLY_ON_DEVICE`): regex first, then the model lists unlabelled names, addresses and diagnoses. Only text copied verbatim from the chunk is accepted; there is one retry on invalid JSON; a cloud-sourced answer is refused; with no model or a failure the result is `regex-only` with a reason, so the UI can warn and ask consent. The prompt lives in `shared/prompts/t1-scrub-personal-data.v1.md` with its schema and 3 test cases.
+  - `ai/structuredOutput.ts`: shared JSON-reply parsing, Zod validation and one retry (reused by T2/T3).
+  - `cloudPayloads.ts`: strict allowlist for T4 match-procedure, T5 explain-line, T6 answer-question and T7 draft-letter: enums, numbers, TOSP codes and capped strings only.
+  - `privacyGate.ts`: `sendToCloud()` validates, re-scans every string for regex patterns and for any value in the local vault, records the exact JSON in the receipt before sending, and logs every block. `receipt.ts` counts on-device steps, cloud calls, blocks and personal fields sent.
+  - Done test met: the fictional policy and quote fixtures scrub to zero personal values while keeping every amount and the procedure; a T4 payload built from them is sent with 0 personal fields; 10 kinds of bad payload and 600 fuzzed questions (NRIC, phone, email, postcode, policy number, vault names) are all blocked and logged. 203 tests pass.
+
 ## Decisions
 
 - Node 20.16 is installed, so tooling is pinned to Vite 6, Vitest 3, ESLint 9, TypeScript 5.9 (newest majors need Node 20.19+/22+). Firebase 13.4 prints Node 24 engine warnings; harmless for the browser bundle.
@@ -45,6 +53,10 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - No separate `tosp/{code}` collection: `benchmarks/{code}` already holds code, description and table, and the search index ships in the app bundle so it works offline.
 - Search ranking prefers procedures MOH publishes hospital benchmarks for (its "common" set) and ranks child-only procedures lower unless the query asks for them (Recova is for adults).
 - Firestore reads require a signed-in (anonymous) user. Tooling for the data scripts: tsx, SheetJS 0.20.3 from the SheetJS CDN (the npm registry copy is outdated and has known advisories), firebase-admin 13 (14 needs Node 22).
+- Phase 3: blocked payloads are logged by task and reason only, not their JSON, because they may contain the very data that was refused. Sent payloads are stored exactly.
+- Phase 3: a bare six-digit number with no $, S$ or SGD before it is treated as a postcode. That is safe for privacy; quotes write money with $ or commas, so extraction keeps its amounts.
+- Phase 3: the app-wide gate instance and its cloud transport are wired in Phase 6 with the T4/T6/T7 tasks; the gate is built with an injected transport so it is fully testable now.
+- Bundle size: Vite warns that the main chunk is over 500 KB since Firestore was added. Code-splitting is planned for Phase 5.
 - Approved for this scope; to show later as plain-English assumptions in the app's "How we calculated this" panel (Phase 5): ward versus surgical fee grouping, the $800 extra for the first two days, the rider cap only for panel or pre-authorised claims, and MediSave as one total limit.
 
 ## Needs you
@@ -59,4 +71,4 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 
 ## NEXT STEP
 
-Phase 3: privacy layer in `web/src/privacy/`: regex scrub (NRIC/FIN, phone, email, postcode, policy number), the T1 on-device name and diagnosis scrub (`ONLY_ON_DEVICE`), and `privacyGate.sendToCloud()` with a Zod allowlist schema and the receipt log. Done when a fixture full of fake personal data yields a gate payload with zero personal fields and a deliberately bad payload is blocked.
+Phase 4 (queued by the user): T2 policy and T3 quote extraction `ONLY_ON_DEVICE` on scrubbed text (pasted, PDF via pdf.js, or photo), Zod schemas, one retry, nulls, section splitting, manual-entry fallback; make SB701K the default demo procedure with its bill data; ACL search phrasings; 5 fictional policies and 5 quotes; field-level accuracy script; MORNING.md for the Chrome run.
