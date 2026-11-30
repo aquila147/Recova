@@ -2,6 +2,7 @@ import { useEffect, useRef, type Ref } from 'react';
 import { SAMPLE_DOCUMENTS } from '../../flow/demoCase';
 import { DocumentReaderPanel } from '../extraction/DocumentReaderPanel';
 import { ProcedureMatch } from './ProcedureMatch';
+import { ResultQuestions } from './ResultQuestions';
 import { ResultStep } from './ResultStep';
 import { StepRail } from './StepRail';
 import { STEP_TITLES } from './stepTitles';
@@ -104,6 +105,14 @@ export function EstimateFlow({ ref }: { ref: Ref<HTMLElement> }) {
           <>
             <ResultStep
               estimate={estimate}
+              questions={
+                <ResultQuestions
+                  residency={flow.residency}
+                  onResidency={flow.setResidency}
+                  medisaveBalance={flow.medisaveBalance}
+                  onMedisaveBalance={flow.setMedisaveBalance}
+                />
+              }
               onFix={() => {
                 setStep(2);
               }}

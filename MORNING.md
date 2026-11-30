@@ -36,3 +36,10 @@ npx firebase-tools login
 ```powershell
 npx firebase-tools deploy --only firestore:rules
 ```
+
+## 3. Offline check (Phase 5b)
+
+1. With `npm run dev` running, open http://localhost:5173/ in Chrome and wait two seconds (the PDF reader and data preload).
+2. Open DevTools → Network → set throttling to **Offline** (or switch Wi-Fi off).
+3. The offline notice should appear. Run the sample flow (Try the sample ACL documents → Continue → Try the sample ACL quote → See what you'll pay). Reading, the result, the compare cards and the benchmark strips should all work.
+4. Open the privacy receipt from the pill: there should be no cloud call for the benchmark while offline.

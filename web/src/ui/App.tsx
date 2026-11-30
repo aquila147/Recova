@@ -1,4 +1,8 @@
+import { useEffect } from 'react';
+import { getBenchmarkRepository } from '../data/benchmarks';
+import { warmPdfReader } from '../extraction/pdfText';
 import { BrandBar } from './brand/BrandBar';
+import { OfflineNotice } from './common/OfflineNotice';
 import { AccuracyPage } from './dev/AccuracyPage';
 import { ReadDocumentsPage } from './home/ReadDocumentsPage';
 import { HybridCheckPage } from './hybridCheck/HybridCheckPage';
@@ -14,9 +18,21 @@ function Page() {
 }
 
 export function App() {
+  useEffect(() => {
+    // Load everything reading and the maths need while online, so they keep working offline.
+    const timer = window.setTimeout(() => {
+      void warmPdfReader();
+      void getBenchmarkRepository();
+    }, 1500);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <>
       <BrandBar />
+      <OfflineNotice />
       <Page />
       <AppFooter />
     </>

@@ -1,4 +1,7 @@
 import { Lock } from 'lucide-react';
+import { useState } from 'react';
+import { ReceiptDrawer } from '../receipt/ReceiptDrawer';
+import { useReceipt } from '../receipt/useReceipt';
 import './brand.css';
 
 /** A rounded teal square with two ledger lines: a statement, reduced to a mark. */
@@ -13,16 +16,37 @@ function RecovaMark() {
 }
 
 export function BrandBar() {
+  const [receiptOpen, setReceiptOpen] = useState(false);
+  const { summary } = useReceipt();
   return (
     <header className="brand-bar">
       <a className="brand-bar__home" href="/">
         <RecovaMark />
         <span className="brand-bar__wordmark">Recova</span>
       </a>
-      <span className="brand-bar__stamp">
+      <button
+        type="button"
+        className="brand-bar__stamp"
+        aria-haspopup="dialog"
+        onClick={() => {
+          setReceiptOpen(true);
+        }}
+      >
         <Lock aria-hidden="true" size={14} strokeWidth={1.75} />
         Reads on your device
-      </span>
+        <span
+          className="brand-bar__count figure"
+          aria-label={`${String(summary.onDeviceSteps)} steps so far; open the privacy receipt`}
+        >
+          {summary.onDeviceSteps}
+        </span>
+      </button>
+      <ReceiptDrawer
+        open={receiptOpen}
+        onClose={() => {
+          setReceiptOpen(false);
+        }}
+      />
     </header>
   );
 }

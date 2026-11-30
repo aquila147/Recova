@@ -32,9 +32,29 @@ export function joinIntoLines(items: readonly PositionedText[]): string {
     .join('\n');
 }
 
+let warmed: Promise<string> | null = null;
+
+/**
+ * Loads pdf.js and its worker into memory while online, so PDFs can still be read after the
+ * connection drops. Resolves to the worker's address (a blob URL once warmed).
+ */
+export function warmPdfReader(): Promise<string> {
+  warmed ??= Promise.all([
+    import('pdfjs-dist'),
+    fetch(workerUrl).then((response) => response.blob()),
+  ])
+    .then(([, worker]) => URL.createObjectURL(worker))
+    .catch((error: unknown) => {
+      console.warn('Could not preload the PDF reader; it will load on first use', error);
+      warmed = null;
+      return workerUrl;
+    });
+  return warmed;
+}
+
 export async function extractPdfText(file: Blob): Promise<string> {
-  const pdfjs = await import('pdfjs-dist');
-  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  const [pdfjs, worker] = await Promise.all([import('pdfjs-dist'), warmPdfReader()]);
+  pdfjs.GlobalWorkerOptions.workerSrc = worker;
   const document = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) })
     .promise;
   const pages: string[] = [];

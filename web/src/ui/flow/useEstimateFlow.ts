@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { WaterfallInput } from '../../calc/input';
 import type { TospTable } from '../../calc/tospTables';
 import { calculateWaterfall, type WaterfallResult } from '../../calc/waterfall';
 import { getBenchmarkRepository } from '../../data/benchmarks';
@@ -10,9 +11,16 @@ import { useDocumentReader } from '../extraction/useDocumentReader';
 
 export type Step = 1 | 2 | 3;
 export type CoverageChoice = 'integrated-shield-plan' | 'medishield-life-only';
+export type Residency = WaterfallInput['residency'];
 
 export type Estimate =
-  | { status: 'ready'; result: WaterfallResult; notes: string[] }
+  | {
+      status: 'ready';
+      input: WaterfallInput;
+      result: WaterfallResult;
+      tospCode: string;
+      notes: string[];
+    }
   | { status: 'incomplete'; missing: string[] };
 
 function valuesOf(reader: ReturnType<typeof useDocumentReader>): Record<string, FieldValue> | null {
@@ -23,6 +31,8 @@ function valuesOf(reader: ReturnType<typeof useDocumentReader>): Record<string, 
 export function useEstimateFlow() {
   const [step, setStep] = useState<Step>(1);
   const [coverage, setCoverage] = useState<CoverageChoice>('integrated-shield-plan');
+  const [residency, setResidency] = useState<Residency>('citizen');
+  const [medisaveBalance, setMedisaveBalance] = useState<number | null>(null);
   const [index, setIndex] = useState<TospIndexEntry[]>([]);
   const policy = useDocumentReader('policy');
   const quote = useDocumentReader('quote');
@@ -57,16 +67,38 @@ export function useEstimateFlow() {
           : { kind: 'medishield-life-only' },
       quote: quoteValues,
       tableFor,
+      residency,
+      medisaveBalance,
     });
     if (!mapped.ok) return { status: 'incomplete', missing: mapped.missing };
     const result = calculateWaterfall(mapped.input);
-    return { status: 'ready', result, notes: [...mapped.notes, ...result.assumptions] };
-  }, [coverage, coverageReady, policyValues, quoteValues, index]);
+    return {
+      status: 'ready',
+      input: mapped.input,
+      result,
+      tospCode: typeof quoteValues.tospCode === 'string' ? quoteValues.tospCode : '',
+      notes: [...mapped.notes, ...result.assumptions],
+    };
+  }, [coverage, coverageReady, policyValues, quoteValues, index, residency, medisaveBalance]);
 
   const reachable = (target: Step) =>
     target === 1 ||
     (target === 2 && coverageReady) ||
     (target === 3 && coverageReady && quoteValues !== null);
 
-  return { step, setStep, reachable, coverage, setCoverage, policy, quote, index, estimate };
+  return {
+    step,
+    setStep,
+    reachable,
+    coverage,
+    setCoverage,
+    residency,
+    setResidency,
+    medisaveBalance,
+    setMedisaveBalance,
+    policy,
+    quote,
+    index,
+    estimate,
+  };
 }

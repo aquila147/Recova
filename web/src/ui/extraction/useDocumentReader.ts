@@ -5,6 +5,33 @@ import type { FieldValue } from '../../extraction/fields';
 import { readImageFile } from '../../extraction/imageFile';
 import { extractPdfText } from '../../extraction/pdfText';
 import type { DocumentReading } from '../../extraction/readDocument';
+import { privacyReceipt, rememberVault } from '../../privacy/session';
+
+const DOCUMENT_NAMES: Record<DocumentKind, string> = { policy: 'policy', quote: 'quote' };
+
+/** Lists the scrub and the read in the privacy receipt, and keeps what was hidden in the vault. */
+function recordReading(kind: DocumentKind, reading: DocumentReading): void {
+  const name = DOCUMENT_NAMES[kind];
+  if (reading.scrub !== null) {
+    rememberVault(reading.scrub.vault);
+    privacyReceipt.recordOnDeviceStep({
+      task: 'T1 scrub',
+      label: `Hid personal details in your ${name}`,
+      detail: `${String(reading.scrub.findings.length)} details replaced with placeholders such as [NRIC_1] before anything read the text.`,
+      engine: reading.scrub.status === 'scrubbed' ? 'on-device-model' : 'patterns',
+    });
+  }
+  const { extraction } = reading;
+  privacyReceipt.recordOnDeviceStep({
+    task: kind === 'policy' ? 'T2 read policy' : 'T3 read quote',
+    label: `Read your ${name}`,
+    detail:
+      extraction.mode === 'on-device'
+        ? `${String(extraction.fields.length)} fields read by ${extraction.inference.modelName}.`
+        : 'Pre-filled from labelled lines for you to check; no model ran.',
+    engine: extraction.mode === 'on-device' ? 'on-device-model' : 'patterns',
+  });
+}
 
 export type DocumentKind = 'policy' | 'quote';
 
@@ -62,6 +89,7 @@ export function useDocumentReader(kind: DocumentKind) {
           return;
         }
         const reading = kind === 'policy' ? await readPolicy(input) : await readQuote(input);
+        recordReading(kind, reading);
         const values = Object.fromEntries(
           reading.extraction.fields.map((field) => [field.spec.key, field.value]),
         );

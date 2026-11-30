@@ -49,6 +49,13 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
   - Motion: waterfall segments grow in (scaleX, 60 ms stagger) and the cash figure counts up once; both show the final state at once under reduced motion.
   - Optional fields (pro-rations, attendance fee, total, rider date) say "Leave it blank if it does not apply" and do not count as "needs you".
 
+- **Phase 5b and the privacy receipt.**
+  - Benchmark strips (`benchmarks/feeCheck.ts`, `ui/flow/BenchmarkStrips.tsx`): each fee against MOH's range raised by GST (new sourced rule `gst.rate` 9%, verified against MOH's own with-GST figures). Attendance is benchmarked per day times the stay. Below, within or above, with amber only for above. Then MOH's median total bill at other hospitals, and the Open Data Licence notice. The sample ACL quote is within range on all four fees.
+  - Compare cards (`flow/compare.ts`): the calculator re-run with (a) panel doctor plus pre-authorisation, (b) a public subsidised ward (B2) and (c) a public unsubsidised ward (A), using MOH's SB701K median bills split in the quote's ward and surgical proportions. Sample case: same (already panel), S$0 cash (S$851 less), S$366.50 cash (S$484.50 less). Hand-checked in tests.
+  - Result questions: Citizen or PR, and an optional MediSave balance ("skip if unsure"), wired into `toWaterfallInput`. Verified: a S$500 balance raises cash to S$4,251. Residency does not move the sample case because its Shield plan out-pays MediShield Life either way; it does in MediShield-only cases (calculator fixtures).
+  - Privacy receipt (`privacy/receipt.ts`, `privacy/session.ts`, `ui/receipt/ReceiptDrawer.tsx`): one timeline of on-device steps (each scrub and read, with the engine that did it: Gemini Nano, patterns or exact code; calculation; comparison; benchmark check) and every cloud call with its exact JSON and byte count. Opened from the brand-bar pill (which shows the live step count) as a native modal dialog. The summary reads "7 steps on this device · 1 sent to the cloud · 0 personal details shared" for the sample run; personal details are counted by re-scanning every sent payload against the session vault.
+  - Offline: rules, the benchmark sample, bills and the TOSP search are bundled; pdf.js and its worker are preloaded into memory after load; Firestore reads are skipped when offline and time out after 2.5 s; an offline notice says what still works. Not offline: the future cloud chat (T6), procedure matching in the cloud (T4) and letters (T7).
+
 ## Decisions
 
 - Node 20.16 is installed, so tooling is pinned to Vite 6, Vitest 3, ESLint 9, TypeScript 5.9 (newest majors need Node 20.19+/22+). Firebase 13.4 prints Node 24 engine warnings; harmless for the browser bundle.
@@ -85,6 +92,9 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - Phase 5a: the hero example shows cash after MediSave (S$851) with "after S$3,900 from MediSave" beside it, rather than the S$4,751 share before MediSave, because cash is what leaves the patient's pocket on the day.
 - Phase 5a: residency defaults to Singapore Citizen and the MediSave balance to unknown (limits only); both become questions in Phase 5b.
 - Phase 5a: an unknown panel or pre-authorisation status is treated as "no", which can only raise the estimate, and the result says so.
+- Phase 5b: a Firestore benchmark read sends only the procedure code (for example `{"read":"benchmarks/SB701K"}`) and is listed in the receipt as a cloud call. One read per code per session; a refused read is not retried, an offline one is.
+- Phase 5b: public hospital scenarios treat the doctor as panel and pre-authorised (most Shield plans do for public hospitals) and say so on the cards; cards are labelled as facts, not recommendations.
+- Phase 5b: until the Firestore rules are deployed, the benchmark read is refused ("missing or insufficient permissions") and the bundled copy answers; the receipt says so.
 - Approved for this scope; to show later as plain-English assumptions in the app's "How we calculated this" panel (Phase 5): ward versus surgical fee grouping, the $800 extra for the first two days, the rider cap only for panel or pre-authorised claims, and MediSave as one total limit.
 
 ## Needs you
@@ -99,4 +109,4 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 
 ## NEXT STEP
 
-Phase 5b: benchmark strips under each fee line (below, within or above the MOH range; amber only for above; GST-adjusted; MOH Open Data Licence notice) and compare cards (your quote; panel and pre-authorised; public hospital subsidised and unsubsidised, each with its cash difference), plus residency and MediSave-balance questions. Then 5c: privacy receipt drawer, offline state, installable PWA. Still yours: the real on-device accuracy run and the Firestore upload (`MORNING.md`).
+You: deploy the Firestore rules and upload the data, run the on-device accuracy check, and try the offline check in Chrome (all in `MORNING.md`). Then Phase 6: T4 procedure matching (`PREFER_IN_CLOUD`), T6 questions (`ONLY_IN_CLOUD`) through `privacyGate.sendToCloud()`, every call visible in the receipt.

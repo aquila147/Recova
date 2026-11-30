@@ -28,13 +28,34 @@
 .brand-bar__stamp {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1) var(--space-3);
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2) 0 var(--space-3);
   border: 1px solid var(--rule-strong);
   border-radius: 999px;
+  background: transparent;
+  font: inherit;
   font-size: var(--text-xs);
-  color: var(--ink-muted);
+  color: var(--ink);
   white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--duration-quick) var(--ease-out);
+}
+
+.brand-bar__stamp:hover {
+  border-color: var(--accent);
+}
+
+.brand-bar__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 var(--space-1);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-xs);
 }
 
 .brand-bar__stamp svg {

@@ -1,11 +1,39 @@
 import { ChevronRight } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { BenchmarkStrips } from './BenchmarkStrips';
+import { CompareCards } from './CompareCards';
+import { useResultAnalysis } from './useResultAnalysis';
 import { CALCULATION_ASSUMPTIONS } from '../../calc/assumptions';
 import { formatDollars } from '../../calc/steps';
 import { MohDataNotice } from '../legal/MohDataNotice';
 import { CashFigure, SegmentLedger, WaterfallBar } from '../statement/Statement';
 import type { Estimate } from './useEstimateFlow';
 
-export function ResultStep({ estimate, onFix }: { estimate: Estimate | null; onFix: () => void }) {
+/** Benchmarks and comparisons need hooks, so they live in their own component. */
+function ResultAnalysis({ estimate }: { estimate: Extract<Estimate, { status: 'ready' }> }) {
+  const { fees, comparisons, bill } = useResultAnalysis(
+    estimate.input,
+    estimate.result,
+    estimate.tospCode,
+  );
+  return (
+    <>
+      <CompareCards cards={comparisons} />
+      <BenchmarkStrips fees={fees} bill={bill} />
+    </>
+  );
+}
+
+export function ResultStep({
+  estimate,
+  questions,
+  onFix,
+}: {
+  estimate: Estimate | null;
+  /** Residency and MediSave balance; asked here because they change the result. */
+  questions: ReactNode;
+  onFix: () => void;
+}) {
   if (estimate === null || estimate.status === 'incomplete') {
     return (
       <div className="result-step__incomplete" role="status">
@@ -24,9 +52,11 @@ export function ResultStep({ estimate, onFix }: { estimate: Estimate | null; onF
   const { result, notes } = estimate;
   return (
     <div className="result-step">
+      {questions}
       <CashFigure result={result} size="hero" />
       <WaterfallBar result={result} />
       <SegmentLedger result={result} />
+      <ResultAnalysis estimate={estimate} />
 
       {notes.length > 0 && (
         <div className="result-step__notes">

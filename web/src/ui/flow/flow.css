@@ -278,3 +278,232 @@
 .how-we-calculated[open] .how-we-calculated__chevron {
   transform: rotate(90deg);
 }
+
+.result-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.result-questions__group {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-sm);
+}
+
+.result-questions__group legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.result-questions__hint {
+  color: var(--ink-muted);
+}
+
+.segmented {
+  display: flex;
+}
+
+.segmented__option {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--rule-strong);
+  cursor: pointer;
+}
+
+.segmented__option + .segmented__option {
+  border-left: 0;
+}
+
+.segmented__option:first-child {
+  border-radius: var(--radius-chip) 0 0 var(--radius-chip);
+}
+
+.segmented__option:last-child {
+  border-radius: 0 var(--radius-chip) var(--radius-chip) 0;
+}
+
+.segmented__option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.segmented__option:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.segmented__option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.result-questions__money {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.result-questions__money input {
+  width: 9rem;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-chip);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: var(--text-lg);
+  text-align: right;
+}
+
+.compare,
+.benchmarks {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.compare h3,
+.benchmarks h3 {
+  font-size: var(--text-lg);
+}
+
+.benchmarks h4 {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+}
+
+.compare__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compare-card {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-panel);
+  background: var(--paper-raised);
+}
+
+.compare-card__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+}
+
+.compare-card p {
+  margin: 0;
+}
+
+.compare-card__cash {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.compare-card__cash .figure {
+  font-size: var(--text-xl);
+  color: var(--ink);
+}
+
+.compare-card__difference {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+}
+
+.compare-card__difference--less {
+  color: var(--accent);
+}
+
+.compare-card__detail,
+.compare-card__none,
+.benchmarks__fine,
+.benchmarks__loading {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.benchmarks__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benchmark-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.benchmark-strip__label {
+  font-size: var(--text-sm);
+}
+
+.benchmark-strip__amount {
+  font-size: var(--text-md);
+}
+
+.benchmark-strip__track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  margin: var(--space-1) 0;
+  border-bottom: 1px dotted var(--rule-strong);
+}
+
+.benchmark-strip__range {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--rule);
+}
+
+.benchmark-strip__marker {
+  position: absolute;
+  top: -0.125rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: -0.375rem;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.benchmark-strip--above .benchmark-strip__marker {
+  background: var(--amber);
+}
+
+.benchmark-strip__note {
+  grid-column: 1 / -1;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.benchmark-strip--above .benchmark-strip__note,
+.benchmark-strip--above .benchmark-strip__amount {
+  color: var(--amber);
+}
+
+@media (min-width: 48rem) {
+  .compare__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
