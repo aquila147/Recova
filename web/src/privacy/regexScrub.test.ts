@@ -31,6 +31,27 @@ describe('regexScrub on the fictional fixtures', () => {
   });
 });
 
+describe('MOH procedure codes', () => {
+  it.each([
+    'TOSP SB701K',
+    'Procedure code: SB701K',
+    '(TOSP SB701K)',
+    'Claim No: SB701K',
+    'Policy No: PL20481937, procedure SB701K',
+    'SB701K SF836A SL809L',
+  ])('keeps every TOSP code in "%s"', (text) => {
+    const codes = text.match(/S[A-Z]\d{3}[A-Z]/g) ?? [];
+    const scrubbed = regexScrub(text).text;
+    for (const code of codes) expect(scrubbed).toContain(code);
+  });
+
+  it('still hides the policy number next to a code', () => {
+    expect(regexScrub('Policy No: PL20481937, procedure SB701K').text).toBe(
+      'Policy No: [POLICY_NO_1], procedure SB701K',
+    );
+  });
+});
+
 describe('detectPersonalData', () => {
   it.each([
     ['S1234567D', 'nric'],

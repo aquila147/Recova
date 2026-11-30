@@ -177,12 +177,25 @@ function applyRule(text: string, rule: Rule, builder: VaultBuilder): string {
   });
 }
 
+/** MOH procedure codes (e.g. SB701K) are public and needed for matching; never scrub them. */
+export const TOSP_CODE_PATTERN = /\bS[A-Z]\d{3}[A-Z]\b/g;
+
+export function containsTospCode(text: string): boolean {
+  return new RegExp(TOSP_CODE_PATTERN.source).test(text);
+}
+
 export function regexScrub(text: string, existing?: PersonalVault): ScrubResult {
   const builder = new VaultBuilder(existing);
-  let scrubbed = text;
+  // Shield TOSP codes behind tokens no rule can match, then put them back afterwards.
+  const codes: string[] = [];
+  let scrubbed = text.replace(TOSP_CODE_PATTERN, (code) => {
+    codes.push(code);
+    return `⁣${String(codes.length - 1)}⁣`;
+  });
   for (const rule of RULES) {
     scrubbed = applyRule(scrubbed, rule, builder);
   }
+  scrubbed = scrubbed.replace(/⁣(\d+)⁣/g, (_token, index: string) => codes[Number(index)] ?? '');
   return { text: scrubbed, findings: builder.findings, vault: builder.vault() };
 }
 

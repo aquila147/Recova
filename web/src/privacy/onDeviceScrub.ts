@@ -11,6 +11,7 @@ import { generateStructured, type TextModel } from '../ai/structuredOutput';
 import type { InferenceLabel } from '../ai/inferenceLabel';
 import promptMarkdown from '../../../shared/prompts/t1-scrub-personal-data.v1.md?raw';
 import {
+  containsTospCode,
   regexScrub,
   VaultBuilder,
   type PersonalDataFinding,
@@ -100,7 +101,9 @@ export async function scrubPersonalData(
       for (const span of result.data[field]) {
         const value = span.trim();
         // Only accept text the model copied from this chunk; ignore invented or bracketed items.
+        // Also keep anything holding an MOH procedure code: it is public and needed later.
         if (value.length < 2 || value.includes('[') || !chunk.includes(value)) continue;
+        if (containsTospCode(value)) continue;
         text = replaceAll(text, value, builder.placeholderFor(kind, value));
       }
     }

@@ -116,10 +116,16 @@ function wardFromLine(
 }
 
 export function prefillQuote(text: string): RawValues<QuoteFieldKey> {
-  const hospitalName =
-    /^[^\S\r\n]*((?:[A-Z][\w'&.-]*\s+){0,5}(?:Hospital|Medical Centre|Surgery Centre|Clinic)\b(?:\s+\([a-z]+\))?)/m.exec(
+  // A labelled line ("Hospital: Example Private Hospital") wins; otherwise a letterhead line
+  // that ends in Hospital, Medical Centre or Clinic. The label itself is never the answer.
+  const labelledHospital = afterColon(
+    labelledLine(text, String.raw`(?:hospital|hospital\s+name|facility|clinic)\s*[:\-–]`),
+  );
+  const letterhead =
+    /^[^\S\r\n]*((?:[A-Z][\w'&.-]*[^\S\r\n]+){1,5}(?:Hospital|Medical Centre|Surgery Centre|Clinic)\b(?:[^\S\r\n]+\([a-z]+\))?)/m.exec(
       text,
     )?.[1];
+  const hospitalName = labelledHospital ?? letterhead;
   const isPrivate = /\bprivate\b|single-bed|1-bed/i.test(text) && !/\bsubsidi[sz]ed\b/i.test(text);
   const isDaySurgery = /\bday\s+surgery\b/i.test(text);
   const procedureLine = afterColon(

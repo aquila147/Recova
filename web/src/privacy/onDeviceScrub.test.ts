@@ -50,6 +50,17 @@ describe('scrubPersonalData (T1)', () => {
     expect(result.text).not.toContain('Someone Else');
   });
 
+  it('never hides an MOH procedure code, even if the model lists it', async () => {
+    const model = scriptedModel([
+      {
+        text: '{"names":["SB701K"],"addresses":[],"diagnoses":["ACL reconstruction (SB701K)"]}',
+        inference: ON_DEVICE,
+      },
+    ]);
+    const result = await scrubPersonalData('Procedure: ACL reconstruction (SB701K)', model);
+    expect(result.text).toBe('Procedure: ACL reconstruction (SB701K)');
+  });
+
   it('retries once after an invalid reply', async () => {
     const model = scriptedModel([
       { text: 'Sure! Here are the names: Ah Beng', inference: ON_DEVICE },

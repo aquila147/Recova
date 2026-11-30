@@ -172,6 +172,18 @@ describe('extractDocument', () => {
   });
 });
 
+describe('prefill', () => {
+  it('reads the hospital name from a labelled line, not the label', async () => {
+    const result = await extractDocument(
+      QUOTE_READER,
+      { kind: 'text', text: 'Hospital: Example Private Hospital
+Surgeon fee: $9,800' },
+      null,
+    );
+    expect(valuesOf(result).hospitalName).toBe('Example Private Hospital');
+  });
+});
+
 describe('readDocument', () => {
   it('scrubs personal data before the model sees the text', async () => {
     const quote = fixtures.find((f) => f.name === 'quote-1.txt');
