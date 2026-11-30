@@ -1,30 +1,32 @@
+import { DropZone } from './DropZone';
 import { FieldReview } from './FieldReview';
-import { SourcePicker } from './SourcePicker';
-import { useDocumentReader, type DocumentKind } from './useDocumentReader';
+import type { useDocumentReader } from './useDocumentReader';
 import './extraction.css';
 
-const COPY: Record<DocumentKind, { title: string; intro: string }> = {
-  policy: {
-    title: 'Your coverage',
-    intro:
-      'Add your Integrated Shield Plan policy schedule. It is read on this device; your name, NRIC and policy number are hidden first.',
-  },
-  quote: {
-    title: 'Your quote',
-    intro:
-      "Add the hospital's estimate. It is read on this device, and only the procedure name may later be matched in the cloud.",
-  },
-};
+type Reader = ReturnType<typeof useDocumentReader>;
 
-export function DocumentReaderPanel({ kind }: { kind: DocumentKind }) {
-  const { state, read, updateField } = useDocumentReader(kind);
+/** Add a document, watch it being read on the device, then check every field. */
+export function DocumentReaderPanel({
+  reader,
+  sampleText,
+  sampleLabel,
+}: {
+  reader: Reader;
+  sampleText: string;
+  sampleLabel: string;
+}) {
+  const { state, read, updateField } = reader;
   const busy = state.status === 'preparing' || state.status === 'reading';
-  const copy = COPY[kind];
   return (
-    <section className="reader-panel" aria-labelledby={`${kind}-title`}>
-      <h2 id={`${kind}-title`}>{copy.title}</h2>
-      <p className="reader-panel__intro">{copy.intro}</p>
-      <SourcePicker busy={busy} onRead={(source) => void read(source)} />
+    <div className="reader-panel">
+      {state.status !== 'done' && (
+        <DropZone
+          busy={busy}
+          sampleLabel={sampleLabel}
+          onRead={(source) => void read(source)}
+          onTrySample={() => void read({ kind: 'text', text: sampleText })}
+        />
+      )}
       {state.status === 'preparing' && (
         <div className="reader-panel__progress" role="status">
           Getting the on-device model ready… {Math.round(state.progress * 100)}%
@@ -37,7 +39,7 @@ export function DocumentReaderPanel({ kind }: { kind: DocumentKind }) {
           role="status"
           aria-label="Reading your document on this device"
         >
-          {Array.from({ length: 5 }, (_, row) => (
+          {Array.from({ length: 6 }, (_, row) => (
             <span key={row} className="reader-panel__skeleton-row" />
           ))}
         </div>
@@ -48,8 +50,13 @@ export function DocumentReaderPanel({ kind }: { kind: DocumentKind }) {
         </p>
       )}
       {state.status === 'done' && (
-        <FieldReview reading={state.reading} values={state.values} onChange={updateField} />
+        <>
+          <FieldReview reading={state.reading} values={state.values} onChange={updateField} />
+          <button type="button" className="link-button" onClick={reader.reset}>
+            Use a different document
+          </button>
+        </>
       )}
-    </section>
+    </div>
   );
 }

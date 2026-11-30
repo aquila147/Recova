@@ -18,7 +18,7 @@ export function AccuracyPage() {
       </p>
       <button
         type="button"
-        className="button"
+        className="button button--primary"
         onClick={() => void run()}
         disabled={state.status === 'running'}
       >

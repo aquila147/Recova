@@ -18,6 +18,8 @@ export interface FieldSpec {
   optionLabels?: Readonly<Record<string, string>>;
   /** One line telling the model (and the user) what the field means. */
   hint: string;
+  /** Often absent from real documents; blank is a normal answer. */
+  optional?: boolean;
 }
 
 export const POLICY_FIELDS = [
@@ -57,18 +59,21 @@ export const POLICY_FIELDS = [
     label: 'Rider start date',
     kind: 'date',
     hint: 'Date the rider was bought or started, as YYYY-MM-DD.',
+    optional: true,
   },
   {
     key: 'outsideEntitlementProRation',
     label: 'Pro-ration above your ward',
     kind: 'rate',
     hint: 'Share of the bill paid when staying in a ward above the entitlement, e.g. 0.5.',
+    optional: true,
   },
   {
     key: 'nonPanelWithoutPreAuthProRation',
     label: 'Pro-ration for non-panel doctors',
     kind: 'rate',
     hint: 'Share of the bill paid for a non-panel doctor without pre-authorisation, e.g. 0.85.',
+    optional: true,
   },
 ] as const satisfies readonly FieldSpec[];
 
@@ -118,12 +123,14 @@ export const QUOTE_FIELDS = [
     label: 'Doctor attendance fees',
     kind: 'money',
     hint: 'Inpatient attendance or daily doctor fees.',
+    optional: true,
   },
   {
     key: 'totalEstimate',
     label: 'Estimated total',
     kind: 'money',
     hint: 'The total of the estimate.',
+    optional: true,
   },
   {
     key: 'panelDoctor',

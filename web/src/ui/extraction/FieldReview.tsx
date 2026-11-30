@@ -14,7 +14,8 @@ export function FieldReview({
   onChange: (key: string, value: FieldValue) => void;
 }) {
   const { extraction, scrub } = reading;
-  const missing = extraction.fields.filter((field) => values[field.spec.key] === null).length;
+  const required = extraction.fields.filter((field) => field.spec.optional !== true);
+  const missing = required.filter((field) => values[field.spec.key] === null).length;
   return (
     <section className="field-review" aria-label="What we read">
       <header className="field-review__header">
@@ -28,7 +29,7 @@ export function FieldReview({
         <p className="field-review__summary">
           {missing === 0
             ? 'Every field is filled. Check each one against your document.'
-            : `${String(missing)} of ${String(extraction.fields.length)} fields need you.`}
+            : `${String(missing)} of ${String(required.length)} key fields need you.`}
         </p>
       </header>
       {scrub !== null && scrub.findings.length > 0 && (

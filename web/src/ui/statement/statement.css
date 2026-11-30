@@ -1,0 +1,105 @@
+.cash-figure {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.cash-figure__label,
+.cash-figure__note {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.cash-figure__amount {
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.cash-figure--hero .cash-figure__amount {
+  font-size: var(--text-hero);
+}
+
+.cash-figure--compact .cash-figure__amount {
+  font-size: var(--text-xl);
+}
+
+.waterfall-bar {
+  display: flex;
+  gap: 2px;
+  height: var(--space-4);
+}
+
+.waterfall-bar__segment {
+  flex-basis: 0;
+  min-width: 3px;
+  border-radius: 1px;
+  transform-origin: left center;
+  animation: segment-grow var(--duration-reveal) var(--ease-out) both;
+}
+
+@keyframes segment-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.segment-ledger {
+  margin: 0;
+  display: grid;
+}
+
+.segment-ledger__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  font-size: var(--text-sm);
+}
+
+/* Dotted leader from label to amount, as on a printed statement. */
+.segment-ledger__row::after {
+  content: '';
+  order: 1;
+  flex: 1;
+  min-width: var(--space-4);
+  border-bottom: 1px dotted var(--rule-strong);
+  transform: translateY(-0.25em);
+}
+
+.segment-ledger__row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.segment-ledger__row dd {
+  order: 2;
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.segment-ledger__key {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 1px;
+}
+
+.segment-ledger__row--cash dt,
+.segment-ledger__row--cash dd {
+  color: var(--accent);
+  font-weight: var(--weight-strong);
+}
+
+.segment-ledger__row--total {
+  margin-top: var(--space-1);
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-2);
+}
+
+.segment-ledger__row--total::after {
+  border-bottom-color: transparent;
+}

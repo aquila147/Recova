@@ -102,10 +102,15 @@ export function FieldRow({
 }) {
   const inputId = useId();
   const noteId = useId();
-  const note = value === null ? (STATUS_NOTE[field.status] ?? STATUS_NOTE.missing) : null;
+  const note =
+    value === null
+      ? field.spec.optional === true && field.status === 'missing'
+        ? 'Not in your document. Leave it blank if it does not apply.'
+        : (STATUS_NOTE[field.status] ?? STATUS_NOTE.missing)
+      : null;
   return (
     <div
-      className={`field-row field-row--${field.spec.kind}${value === null ? ' field-row--empty' : ''}`}
+      className={`field-row field-row--${field.spec.kind}${value === null && field.spec.optional !== true ? ' field-row--empty' : ''}`}
     >
       <label htmlFor={inputId} className="field-row__label">
         {field.spec.label}

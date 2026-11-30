@@ -84,5 +84,9 @@ export function useDocumentReader(kind: DocumentKind) {
     );
   }, []);
 
-  return { state, read, updateField };
+  const reset = useCallback(() => {
+    setState({ status: 'idle' });
+  }, []);
+
+  return { state, read, updateField, reset };
 }

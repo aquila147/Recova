@@ -1,3 +1,4 @@
+import { BrandBar } from './brand/BrandBar';
 import { AccuracyPage } from './dev/AccuracyPage';
 import { ReadDocumentsPage } from './home/ReadDocumentsPage';
 import { HybridCheckPage } from './hybridCheck/HybridCheckPage';
@@ -15,6 +16,7 @@ function Page() {
 export function App() {
   return (
     <>
+      <BrandBar />
       <Page />
       <AppFooter />
     </>

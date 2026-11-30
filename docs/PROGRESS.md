@@ -39,6 +39,16 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
   - Fixtures: 5 fictional policies and 5 quotes in `shared/fixtures/extraction/` with `expected.json`. Pair 1 is the demo (ACL reconstruction, private hospital, private IP, new-design rider, panel doctor, pre-authorised). The set mixes legacy riders (2019, 2025-12-15) and new ones (2026-04-01, 2026-05-04), panel and non-panel, no rider, B1 and Class A plans, private and public, day surgery and inpatient, labelled and prose layouts.
   - Accuracy: `extraction/accuracy.ts` scores field by field (null must match null; a value where the document is silent counts as a guess). Unit tests with mocked output: a correct model keeps 100% through scrub, validation and grounding; a weak model that drops all amounts still reaches ≥90% thanks to labelled lines; the pattern-only baseline scores 94% on these fixtures (it misses only the prose letter, policy-4). Real run: http://localhost:5173/?dev=accuracy (dev server only). 224 tests pass.
 
+- **UI direction pass and Phase 5a: guided flow** (after reloading frontend-design, premium-frontend-ui and ui-animation).
+  - Bugs fixed: TOSP codes are shielded from every scrub rule and T1 skips any span that holds one (SB701K always survives); the quote prefill reads "Hospital: Example Private Hospital" as the name; the old side-by-side layout is gone, and overflow is measured at 0 px on every step at 375, 800, 1024, 1280 and 1440.
+  - Brand bar: Newsreader wordmark, a teal ledger-lines mark, and a "Reads on your device" pill with a lock.
+  - Hero: the headline beside an "Example" statement card. Its numbers are real calculator output for the sample ACL documents (`flow/demoCase.ts`): S$28,520 bill; IP S$22,518, rider S$1,251, MediSave S$3,900, **you pay S$851 in cash**. The same case is in `waterfall.cases.json` for every platform.
+  - Guided flow (`ui/flow/`): a numbered step rail (1 Your coverage → 2 Your quote → 3 What you'll pay), one step in focus, focus moved to each new step's heading, done steps ticked and revisitable. Step 1 offers "No Shield plan: MediShield Life only". Step 2 shows the matched MOH procedure with an on-device "Not right? Choose another" search. Step 3 runs `flow/toWaterfallInput.ts` (lists what is missing instead of guessing; states each default) and the calculator, then shows the cash figure, waterfall bar, ledger, "Filled in for you" notes, and "How we calculated this" (every step's working, the agreed rule readings, and the MOH Open Data Licence notice).
+  - Drop zone: "Drop a PDF or photo, or paste text", a paste box revealed on demand, and "Try the sample ACL documents".
+  - Statement texture: dotted leaders in the field ledger and segment legend, small-caps step numbers, flat 1px rules, no gradients or shadows. Teal only on the active step, primary buttons, the cash figure and the on-device stamps.
+  - Motion: waterfall segments grow in (scaleX, 60 ms stagger) and the cash figure counts up once; both show the final state at once under reduced motion.
+  - Optional fields (pro-rations, attendance fee, total, rider date) say "Leave it blank if it does not apply" and do not count as "needs you".
+
 ## Decisions
 
 - Node 20.16 is installed, so tooling is pinned to Vite 6, Vitest 3, ESLint 9, TypeScript 5.9 (newest majors need Node 20.19+/22+). Firebase 13.4 prints Node 24 engine warnings; harmless for the browser bundle.
@@ -72,6 +82,9 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - Phase 4: the pattern-only baseline scores 94% only because the fixtures are mostly labelled schedules (written by me); real documents will vary more. The real Chrome run is the honest number.
 - Phase 4: tooling pins pdfjs-dist 4.10.38 (5.x needs Node 22). The leak check ignores only the reserved nil and max UUIDs, which Zod embeds in its validators.
 - Phase 4: Google Fonts is loaded from `index.html`; self-hosting the two fonts (so no font request leaves the device) is a Phase 5/10 polish item.
+- Phase 5a: the hero example shows cash after MediSave (S$851) with "after S$3,900 from MediSave" beside it, rather than the S$4,751 share before MediSave, because cash is what leaves the patient's pocket on the day.
+- Phase 5a: residency defaults to Singapore Citizen and the MediSave balance to unknown (limits only); both become questions in Phase 5b.
+- Phase 5a: an unknown panel or pre-authorisation status is treated as "no", which can only raise the estimate, and the result says so.
 - Approved for this scope; to show later as plain-English assumptions in the app's "How we calculated this" panel (Phase 5): ward versus surgical fee grouping, the $800 extra for the first two days, the rider cap only for panel or pre-authorised claims, and MediSave as one total limit.
 
 ## Needs you
@@ -86,4 +99,4 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 
 ## NEXT STEP
 
-You: run the real on-device accuracy check in Chrome (`MORNING.md`) and paste the JSON report. Then Phase 5 (web UI and PWA): the full six-screen flow with the waterfall, compare cards, benchmark strips (with the MOH Open Data Licence notice), the receipt drawer and the "How we calculated this" assumptions, using the Phase 4 tokens and components.
+Phase 5b: benchmark strips under each fee line (below, within or above the MOH range; amber only for above; GST-adjusted; MOH Open Data Licence notice) and compare cards (your quote; panel and pre-authorised; public hospital subsidised and unsubsidised, each with its cash difference), plus residency and MediSave-balance questions. Then 5c: privacy receipt drawer, offline state, installable PWA. Still yours: the real on-device accuracy run and the Firestore upload (`MORNING.md`).

@@ -20,6 +20,12 @@
   --amber-wash: #f4ead3;
   --error: #a4262c;
   --focus: #0f5c5a;
+  --on-accent: #f5f4ef; /* 7.1:1 on accent: primary buttons */
+  /* Waterfall: who pays, darkest (insurance) to lightest; cash is always --accent. */
+  --segment-1: #1d2329;
+  --segment-2: #3e4a55;
+  --segment-3: #5f6b75;
+  --segment-4: #7c868e; /* 3.4:1 on paper: graphics need 3:1, and every segment has a text legend */
 
   /* Type */
   --font-figures: 'Newsreader', 'Iowan Old Style', Georgia, serif;
@@ -32,6 +38,7 @@
   --text-lg: 1.25rem; /* 20px: ledger figures */
   --text-xl: 1.75rem; /* 28px: section headings */
   --text-hero: 3rem; /* 48px: the one cash figure per screen */
+  --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem); /* the welcome headline */
   --leading-tight: 1.2;
   --leading-body: 1.55;
 
@@ -54,12 +61,14 @@
 
   /* Motion */
   --duration-quick: 150ms;
+  --duration-reveal: 700ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-quick: 0ms;
+    --duration-reveal: 0ms;
   }
 }
 
@@ -91,6 +100,14 @@ h3 {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+.section-number {
+  font-family: var(--font-figures);
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
 }
 
 .figure {
