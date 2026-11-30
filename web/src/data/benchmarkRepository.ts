@@ -9,6 +9,7 @@ import {
   benchmarksFileSchema,
   procedureBenchmarkSchema,
   type BenchmarksFile,
+  type FeeRange,
   type ProcedureBenchmark,
   type TospIndexEntry,
 } from './schemas';
@@ -35,6 +36,8 @@ export interface BenchmarkLookup {
 export interface BenchmarkRepository {
   localSource: LocalBenchmarkSource;
   tospIndex(): TospIndexEntry[];
+  /** MOH's general-ward inpatient attendance fee per day (office hours), excluding GST. */
+  attendancePerDay(): FeeRange | null;
   getProcedure(tospCode: string): Promise<BenchmarkLookup>;
 }
 
@@ -65,6 +68,9 @@ export function createBenchmarkRepository(options: {
   return {
     localSource: local.source,
     tospIndex: () => toTospIndex(local.benchmarks.procedures),
+    attendancePerDay: () =>
+      local.benchmarks.inpatientAttendance.find((row) => /general ward/i.test(row.wardType))
+        ?.officeHoursPerDay ?? null,
     async getProcedure(tospCode) {
       if (readRemote === null || !isSignedIn()) {
         return fromLocal(tospCode, null);

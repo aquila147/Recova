@@ -289,5 +289,14 @@
       "verifiedOn": "2026-11-30",
       "note": "MediSave surgical withdrawal limit per operation, by TOSP table."
     }
+  },
+  "gst": {
+    "rate": {
+      "value": 0.09,
+      "unit": "fraction",
+      "source": "https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/cost-financing/tosp-sb701k-bill-information/",
+      "verifiedOn": "2026-11-30",
+      "note": "Goods and Services Tax. MOH lists each fee benchmark with and without GST (for example S$8,400 becomes S$9,156), and its workbook ranges exclude GST, so they are multiplied by 1 + this rate before comparing with a quote."
+    }
   }
 }

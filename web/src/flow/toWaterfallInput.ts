@@ -42,8 +42,12 @@ export function toWaterfallInput(options: {
   coverage: Coverage;
   quote: Values;
   tableFor: (tospCode: string) => TospTable | null;
+  /** Answered on the result step; Singapore Citizen unless the user says otherwise. */
+  residency?: WaterfallInput['residency'];
+  /** Optional; null means unknown, so only the withdrawal limits apply. */
+  medisaveBalance?: number | null;
 }): MappingResult {
-  const { coverage, quote, tableFor } = options;
+  const { coverage, quote, tableFor, residency = 'citizen', medisaveBalance = null } = options;
   const missing: string[] = [];
   const notes: string[] = [];
 
@@ -110,7 +114,7 @@ export function toWaterfallInput(options: {
     ok: true,
     notes,
     input: {
-      residency: 'citizen',
+      residency,
       admission: {
         wardType,
         days,
@@ -127,7 +131,7 @@ export function toWaterfallInput(options: {
         panelDoctor: quote.panelDoctor === true,
         preAuthorised: quote.preAuthorised === true,
       },
-      medisaveBalance: null,
+      medisaveBalance,
     },
   };
 }

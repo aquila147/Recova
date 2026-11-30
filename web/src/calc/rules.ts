@@ -77,6 +77,9 @@ export const rulesSchema = z.strictObject({
     legacyCoPaymentRate: rateFigure,
     legacyCoPaymentCapPerYear: moneyFigure,
   }),
+  gst: z.strictObject({
+    rate: rateFigure,
+  }),
   medisave: z.strictObject({
     inpatientFirstTwoDaysPerDay: moneyFigure,
     inpatientAfterTwoDaysPerDay: moneyFigure,

@@ -20,6 +20,11 @@ export function formatDollars(amount: Cents): string {
   return `${sign}S$${dollars}.${cents}`;
 }
 
+/** S$12,340 rounded to the dollar, for ranges and medians where cents add only noise. */
+export function formatWholeDollars(amount: Cents): string {
+  return formatDollars(Math.round(amount / 100) * 100).replace(/\.00$/, '');
+}
+
 export function formatPercent(rate: number): string {
   return `${String(Math.round(rate * 10000) / 100)}%`;
 }
