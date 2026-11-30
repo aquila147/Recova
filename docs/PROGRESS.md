@@ -125,8 +125,9 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 ## Phase 9: Android (preview)
 
 - Done: Kotlin + Compose app in `android/` (sg.recova.app, registered in Firebase), calculator port passing all 26 shared fixtures, regex scrub port with tests, T3 on-device reading via `OnDeviceReader.kt`, result screen with SB701K checks, privacy receipt. Debug APK builds.
-- Not yet verified on the phone: adb does not see the Honor Magic 7 Pro (Windows shows the MTP device in an error state), so the Gemini Nano status and the App Check debug token are still to read.
+- Verified on the Honor Magic 7 Pro (wireless adb, 1 Dec 2026): `checkStatus` returned DOWNLOADABLE, the download completed and warm-up succeeded. The sample ACL quote was read by Gemini Nano with `inferenceSource` on-device (all 12 fields right; hospital name from the labelled line), the result shows S$851 in cash, all four SB701K fees are within MOH ranges, and the receipt reads "4 steps on this device · 0 sent to the cloud · 0 personal details shared". The App Check debug token is registered.
+- Notes: Honor hides info-level logcat from third-party apps, so the app logs at error level (`adb logcat -s Recova:E`); the debug token is in the app's `shared_prefs` (`adb shell run-as sg.recova.app`). Tailscale's subnet route for 192.168.1.0/24 blocks wireless adb; disconnect it while pairing.
 
 ## NEXT STEP
 
-You: fix the phone's USB connection (HONOR Suite driver, USB debugging and "ADB in charge-only mode", accept the RSA prompt) so `adb devices` lists it; then install the APK, check `adb logcat -s Recova` for the Gemini Nano status, and register the debug token from `adb logcat -s DebugAppCheckProvider`. Then record the video, add its link to the README and `docs/DEVPOST.md`, and submit before 6:00 AM SGT.
+You: record the video (under 3 minutes; the Android run is optional extra footage), add its link to the README and `docs/DEVPOST.md`, and submit before 6:00 AM SGT.

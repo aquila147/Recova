@@ -60,6 +60,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var screen by mutableStateOf(Screen.QUOTE)
     var modelStatus by mutableStateOf("Checking the on-device model…")
     var modelReady by mutableStateOf(false)
+    var statusName by mutableStateOf("")
     var quoteText by mutableStateOf("")
     var reading by mutableStateOf(false)
     var extracted by mutableStateOf(false)
@@ -74,11 +75,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { prepareModel() }
     }
 
-    /** checkStatus, then download if needed, then warmUp; every state is shown and logged. */
+    /**
+     * checkStatus, then download if needed, then warmUp; every state is shown and logged.
+     * Logged at error level because Honor phones hide lower levels from third-party apps.
+     */
     private suspend fun prepareModel() {
         try {
             val status = reader.status()
-            Log.i("Recova", "Gemini Nano status: $status")
+            Log.e("Recova", "Gemini Nano status: $status")
+            statusName = status.toString()
             when (status) {
                 OnDeviceModelStatus.AVAILABLE -> Unit
                 OnDeviceModelStatus.UNAVAILABLE -> {
@@ -86,14 +91,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     return
                 }
                 else -> {
-                    modelStatus = "Downloading Gemini Nano…"
+                    modelStatus = "Downloading Gemini Nano… (checkStatus: $status)"
                     reader.download().collect { progress ->
-                        Log.i("Recova", "Gemini Nano download: $progress")
+                        Log.e("Recova", "Gemini Nano download: $progress")
                         modelStatus = when (progress) {
                             is DownloadStatus.DownloadInProgress -> "Downloading Gemini Nano… ${progress.totalBytesDownloaded / 1_000_000} MB"
                             is DownloadStatus.DownloadCompleted -> "Gemini Nano downloaded."
-                            is DownloadStatus.DownloadFailed -> "Gemini Nano download failed."
-                            else -> "Starting the Gemini Nano download…"
+                            is DownloadStatus.DownloadFailed -> "Gemini Nano download failed: ${progress.exception.message}"
+                            else -> "Gemini Nano download: $progress"
                         }
                     }
                 }
@@ -102,9 +107,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             reader.warmUp()
             modelReady = true
             modelStatus = "Gemini Nano is ready on this device."
-            Log.i("Recova", "Gemini Nano ready")
+            Log.e("Recova", "Gemini Nano ready")
         } catch (error: Exception) {
-            Log.w("Recova", "On-device model could not start", error)
+            Log.e("Recova", "On-device model could not start", error)
             modelStatus = "The on-device model could not start (${error.message}). Quotes will be pre-filled from labelled lines."
         }
     }
@@ -123,10 +128,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     if (values != null) return@repeat
                     try {
                         val answer = reader.read(prompt)
-                        Log.i("Recova", "T3 reply (attempt ${attempt + 1}, onDevice=${answer.onDevice}): ${answer.text}")
+                        Log.e("Recova", "T3 reply (attempt ${attempt + 1}, onDevice=${answer.onDevice}): ${answer.text}")
                         if (answer.onDevice) values = parseReply(answer.text, scrub.text)
                     } catch (error: Exception) {
-                        Log.w("Recova", "T3 failed", error)
+                        Log.e("Recova", "T3 failed", error)
                     }
                 }
             }
