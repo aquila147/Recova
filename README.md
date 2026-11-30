@@ -2,7 +2,7 @@
 
 Recova: see what you'll really pay, before you go in. A privacy-first hybrid AI app that reads your Singapore health insurance policy and hospital quote on-device and estimates your true out-of-pocket cost. Built with Firebase AI Logic for #BuildHybridAI 2026. Independent tool; not affiliated with CPF, MOH or any insurer.
 
-> Status: Phase 3 (privacy layer) done; progress and decisions in [docs/PROGRESS.md](docs/PROGRESS.md). The full spec is in [docs/HANDOVER.md](docs/HANDOVER.md).
+> Status: Phase 4 (on-device extraction) done; progress and decisions in [docs/PROGRESS.md](docs/PROGRESS.md). The full spec is in [docs/HANDOVER.md](docs/HANDOVER.md).
 
 ## Where Firebase AI Logic runs
 

@@ -1,12 +1,15 @@
 .app-footer {
-  max-width: 40rem;
-  margin: 3rem auto 2rem;
-  padding: 1rem 1rem 0;
-  border-top: 1px solid #d6d3cc;
-  font-family: system-ui, sans-serif;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: #4a4740;
+  max-width: var(--page-max);
+  margin: var(--space-7) auto 0;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.app-footer p {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-2);
 }
 
 .moh-data-notice a {

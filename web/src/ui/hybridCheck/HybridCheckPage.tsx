@@ -1,4 +1,4 @@
-import { InferenceBadge } from './InferenceBadge';
+import { InferenceBadge } from '../common/InferenceBadge';
 import { useHybridCheck, type AuthState, type RunState } from './useHybridCheck';
 
 function describeAuth(auth: AuthState): string {

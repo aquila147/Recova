@@ -1,0 +1,99 @@
+/*
+ * Recova design tokens. Every colour, size, space and radius used by components lives here.
+ *
+ * Direction: a well-made bank or hospital statement. Statement paper, blue-black ink, ledger
+ * rules. One accent, deep teal, means "what you pay" (and the On-device stamp); amber means
+ * only "above the MOH benchmark". Newsreader for figures and headings, Public Sans for the
+ * interface; two weights. All text pairs below meet WCAG AA on --paper.
+ */
+:root {
+  /* Colour */
+  --paper: #f5f4ef;
+  --paper-raised: #fbfaf7;
+  --ink: #1d2329; /* 14.4:1 on paper */
+  --ink-muted: #545b62; /* 6.3:1 on paper */
+  --rule: #d7d3c8;
+  --rule-strong: #a9a397;
+  --accent: #0f5c5a; /* 7.1:1 on paper: "what you pay", On-device */
+  --accent-wash: #e3eeec;
+  --amber: #8a5a00; /* 5.4:1 on paper: above benchmark only */
+  --amber-wash: #f4ead3;
+  --error: #a4262c;
+  --focus: #0f5c5a;
+
+  /* Type */
+  --font-figures: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-strong: 600;
+  --text-xs: 0.8125rem; /* 13px: footnotes */
+  --text-sm: 0.9375rem; /* 15px: labels, hints */
+  --text-md: 1rem; /* 16px: body */
+  --text-lg: 1.25rem; /* 20px: ledger figures */
+  --text-xl: 1.75rem; /* 28px: section headings */
+  --text-hero: 3rem; /* 48px: the one cash figure per screen */
+  --leading-tight: 1.2;
+  --leading-body: 1.55;
+
+  /* Space: 8-point scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Shape */
+  --radius-chip: 3px;
+  --radius-panel: 6px;
+  --touch-target: 44px;
+  --measure: 40rem;
+  --page-max: 64rem;
+
+  /* Motion */
+  --duration-quick: 150ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-quick: 0ms;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-figures);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.figure {
+  font-family: var(--font-figures);
+  font-variant-numeric: tabular-nums lining-nums;
+}
