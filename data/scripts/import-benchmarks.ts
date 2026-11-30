@@ -30,12 +30,17 @@ const sampleFile = join(repoRoot, 'shared', 'data', 'sample', 'benchmarks.sample
 
 /** The demo procedures, plus the alternatives the search tests accept for them. */
 const SAMPLE_CODES: readonly string[] = [
+  // SB701K (ACL reconstruction) is the default demo procedure; the rest are the other demo
+  // procedures and the alternatives the search tests accept for them.
+  'SB701K',
+  'SB700K',
+  'SB703K',
+  'SB800K',
   'SF836A',
   'SF837A',
   'SF721A',
   'SB718K',
   'SB808K',
-  'SB700K',
   'SB715K',
   'SL807L',
   'SL808L',

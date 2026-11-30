@@ -32,7 +32,8 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   gallstone: ['gallbladder', 'cholecystectomy'],
   cartilage: ['menisc', 'cartilage'],
   meniscus: ['menisc'],
-  torn: ['repair', 'tear'],
+  // "torn" adds nothing the next word (meniscus, ACL, cuff) does not already say.
+  torn: [],
   tear: ['repair', 'tear'],
   rotator: ['cuff'],
   removal: ['excision', 'removal', 'ectomy', 'extraction'],
@@ -42,6 +43,8 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   eye: ['eye', 'lens', 'ocular'],
   lens: ['lens', 'ocular'],
   acl: ['ligament', 'reconstruction'],
+  pcl: ['ligament', 'reconstruction'],
+  cruciate: ['acl', 'pcl'],
   operation: [],
   surgery: [],
   op: [],
@@ -169,7 +172,8 @@ function scoreEntry(
   for (const group of groups) {
     const inDescription = bestMatch(group, prepared.descriptionWords);
     const inBodyPart = bestMatch(group, prepared.bodyPartWords) * 1.1;
-    const inLead = bestMatch(group, prepared.leadWords) * 0.3;
+    // Matching the organ named first ("Knee, ...") is a small bonus, for typed words only.
+    const inLead = bestMatch(group.slice(0, 1), prepared.leadWords) * 0.3;
     const groupScore = Math.max(inDescription, inBodyPart) + inLead;
     if (groupScore > 0) matchedGroups += 1;
     score += groupScore;

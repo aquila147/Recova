@@ -11,13 +11,19 @@ const index = createTospSearchIndex(toTospIndex(local.benchmarks.procedures));
 const KNEE_ARTHROSCOPY = ['SB718K', 'SB808K'];
 // A torn meniscus is either trimmed (meniscectomy) or repaired; both are right answers.
 const KNEE_MENISCUS = [...KNEE_ARTHROSCOPY, 'SB715K'];
+const ACL_RECONSTRUCTION = ['SB701K'];
 const CATARACT = ['SL807L', 'SL808L', 'SL809L'];
 const HAEMORRHOIDS = ['SF836A', 'SF837A', 'SF721A'];
 const ROTATOR_CUFF = ['SB710S', 'SB711S'];
 const COLONOSCOPY = ['SF702C', 'SF703C', 'SF704C', 'SF706C'];
 
-/** 30 everyday phrasings for the demo procedures, each with the codes that count as right. */
+/** 35 everyday phrasings for the demo procedures, each with the codes that count as right. */
 const PHRASINGS: readonly (readonly [string, readonly string[]])[] = [
+  ['ACL', ACL_RECONSTRUCTION],
+  ['ACL surgery', ACL_RECONSTRUCTION],
+  ['torn ACL', ACL_RECONSTRUCTION],
+  ['knee ligament surgery', ACL_RECONSTRUCTION],
+  ['cruciate ligament', ACL_RECONSTRUCTION],
   ['knee scope', KNEE_ARTHROSCOPY],
   ['knee arthroscopy', KNEE_ARTHROSCOPY],
   ['keyhole knee surgery', KNEE_ARTHROSCOPY],
@@ -59,13 +65,20 @@ describe.skipIf(local.source !== 'bundled-full')('TOSP search over the full MOH 
     expect(topCodes('knee scope').some((code) => KNEE_ARTHROSCOPY.includes(code))).toBe(true);
   });
 
-  it('puts a right code in the top 3 for at least 90% of 30 everyday phrasings', () => {
+  it('puts a right code in the top 3 for at least 90% of 35 everyday phrasings', () => {
     const misses = PHRASINGS.filter(
       ([query, accepted]) => !topCodes(query).some((code) => accepted.includes(code)),
     ).map(([query]) => `${query} → ${topCodes(query).join(', ')}`);
-    expect(PHRASINGS).toHaveLength(30);
+    expect(PHRASINGS).toHaveLength(35);
     expect(misses.length, `Missed:\n${misses.join('\n')}`).toBeLessThanOrEqual(3);
   });
+
+  it.each(['ACL', 'ACL surgery', 'torn ACL', 'knee ligament surgery', 'cruciate ligament'])(
+    'puts the demo ACL reconstruction (SB701K) in the top 3 for "%s"',
+    (query) => {
+      expect(topCodes(query)).toContain('SB701K');
+    },
+  );
 
   it('returns an exact code match first', () => {
     expect(topCodes('sf836a')).toEqual(['SF836A']);
