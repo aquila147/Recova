@@ -16,6 +16,12 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
   - `web/src/data/tospSearch.ts`: on-device search with everyday synonyms ("piles", "scope", "keyhole"), light stemming and one-typo tolerance. "knee scope" returns SB718K first; 29 of 30 everyday phrasings put a right code in the top 3 (97%; the miss is "hemorrhoid removal", which ranks the related anal-tag removal first).
   - `data/scripts/upload.ts` writes `benchmarks/{tosp}`, `meta/benchmarks`, `bills/{tosp}` and `bills/{tosp}/hospitals/{id}` (2,303 documents; `--dry-run` runs in `npm run check`). `firestore.rules` lets signed-in clients read those collections and denies every client write. 124 tests pass.
 
+- **Licence and data decisions (final, from the user).** MOH fee benchmarks and bill amounts are treated as datasets under the Singapore Open Data Licence v1.0.
+  - Wording lives in `web/src/data/attribution.ts`; `MohDataNotice` must sit beside any MOH figure, and `AppFooter` (on every page) carries the independence disclaimer plus the MOH notice. The README has both. No MOH logos or official-looking styling.
+  - The workbook is untracked from now on (`git rm --cached`, `data/raw/*.xlsx` ignored; history not rewritten). The README explains how to download it and rebuild.
+  - Data sources: `benchmarkRepository.ts` reads Firestore when signed in, then the full bundled data if the build had the workbook, then the committed 16-procedure sample (`shared/data/sample/benchmarks.sample.json`). Each lookup reports its source and any fallback reason. Tests cover the sample-only path, and the 30-phrasing search test runs only when the full data is present.
+  - `upload.ts` uses Application Default Credentials (`GOOGLE_APPLICATION_CREDENTIALS` or gcloud), prints only which kind, and redacts the key path (every slash form and parent folder), file name and key contents from errors. `*-firebase-adminsdk-*.json` is git-ignored.
+
 ## Decisions
 
 - Node 20.16 is installed, so tooling is pinned to Vite 6, Vitest 3, ESLint 9, TypeScript 5.9 (newest majors need Node 20.19+/22+). Firebase 13.4 prints Node 24 engine warnings; harmless for the browser bundle.
@@ -44,11 +50,11 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 ## Needs you
 
 - **Upload the data to Firestore** (needs your Google login; the scripts are ready):
-  1. `gcloud auth application-default login` (or set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account key for recova-d0036; never commit it).
+  1. `gcloud auth application-default login`, or set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account key stored outside the repo.
   2. `npm run data:build`, then `npm run upload -w data`.
   3. `npx firebase-tools login`, then `npx firebase-tools deploy --only firestore:rules`.
   4. Optional: turn on App Check enforcement for Firestore in the console.
-- **MOH data licence (legal doubt).** MOH's Terms of Use (clause 11) forbid redistributing site content without written permission, unless it is a "Dataset" under the Singapore Open Data Licence; whether the fee-benchmark workbook counts is not stated. The workbook is already in the public repo (`data/raw/`, from the initial commit). Safe options: email moh_qsm@moh.gov.sg for permission, or remove the workbook from the repo and its history and ship only the import script plus the 6-procedure bill sample. The generated JSON is git-ignored either way.
+- MOH data licence: resolved (Open Data Licence v1.0, see Done).
 - The insurer-specific factors (for example the 85% non-panel pro-ration) are read from each user's policy, not the rules file.
 
 ## NEXT STEP

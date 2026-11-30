@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import rawIndex from '../../../shared/data/generated/tosp-index.json';
-import { billFileSchema, tospIndexSchema } from './schemas';
+import sample from '../../../shared/data/sample/benchmarks.sample.json';
+import { benchmarksFileSchema, billFileSchema } from './schemas';
 
 const billsDir = join(import.meta.dirname, '..', '..', '..', 'data', 'raw', 'bills');
 const bills = readdirSync(billsDir)
@@ -11,7 +11,9 @@ const bills = readdirSync(billsDir)
     name,
     bill: billFileSchema.parse(JSON.parse(readFileSync(join(billsDir, name), 'utf8'))),
   }));
-const knownCodes = new Set(tospIndexSchema.parse(rawIndex).map((entry) => entry.code));
+const knownCodes = new Set(
+  benchmarksFileSchema.parse(sample).procedures.map((procedure) => procedure.tospCode),
+);
 
 describe('transcribed MOH bill data', () => {
   it('covers at least 3 demo procedures', () => {
@@ -19,7 +21,7 @@ describe('transcribed MOH bill data', () => {
   });
 
   describe.each(bills)('$name', ({ name, bill }) => {
-    it('is named after its TOSP code, which exists in the MOH benchmarks', () => {
+    it('is named after its TOSP code, which is in the committed benchmark sample', () => {
       expect(name).toBe(`${bill.tospCode.toLowerCase()}.json`);
       expect(knownCodes.has(bill.tospCode)).toBe(true);
     });

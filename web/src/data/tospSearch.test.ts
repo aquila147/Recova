@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import rawIndex from '../../../shared/data/generated/tosp-index.json';
-import { tospIndexSchema } from './schemas';
+import { loadBundledBenchmarks } from './bundledBenchmarks';
+import { toTospIndex } from './tospIndex';
 import { createTospSearchIndex } from './tospSearch';
 
-const index = createTospSearchIndex(tospIndexSchema.parse(rawIndex));
+// Ranking only means something against all ~2,200 procedures, so these tests need the full data
+// built from the MOH workbook; the sample-only path is covered in benchmarkRepository.test.ts.
+const local = await loadBundledBenchmarks();
+const index = createTospSearchIndex(toTospIndex(local.benchmarks.procedures));
 
 const KNEE_ARTHROSCOPY = ['SB718K', 'SB808K'];
 // A torn meniscus is either trimmed (meniscectomy) or repaired; both are right answers.
@@ -51,7 +54,7 @@ function topCodes(query: string): string[] {
   return index.search(query, 3).map((result) => result.entry.code);
 }
 
-describe('TOSP search', () => {
+describe.skipIf(local.source !== 'bundled-full')('TOSP search over the full MOH list', () => {
   it('finds the knee arthroscopy code in the top 3 for "knee scope"', () => {
     expect(topCodes('knee scope').some((code) => KNEE_ARTHROSCOPY.includes(code))).toBe(true);
   });

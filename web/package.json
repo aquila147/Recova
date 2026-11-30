@@ -10,8 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "format": "prettier --write . ../shared --ignore-path ../.gitignore --ignore-path .prettierignore",
-    "format:check": "prettier --check . ../shared --ignore-path ../.gitignore --ignore-path .prettierignore",
+    "format": "prettier --write . ../shared --ignore-path ../.gitignore --ignore-path ../.prettierignore --ignore-path .prettierignore",
+    "format:check": "prettier --check . ../shared --ignore-path ../.gitignore --ignore-path ../.prettierignore --ignore-path .prettierignore",
     "test": "vitest run",
     "check:dist": "node scripts/check-no-debug-token.mjs",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run check:dist"

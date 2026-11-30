@@ -1,0 +1,465 @@
+{
+  "source": {
+    "file": "data/raw/moh-fee-benchmarks-2026-11-30.xlsx",
+    "publisher": "Ministry of Health, Singapore",
+    "url": "https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/hospital-bills-and-fee-benchmarks/",
+    "downloadedOn": "2026-11-30",
+    "gstInclusive": false
+  },
+  "procedures": [
+    {
+      "tospCode": "SB700K",
+      "description": "Knee, Arthroscopy, Knee Ligament Reconstruction (1 Or More)",
+      "footnote": null,
+      "table": "5C",
+      "bodyParts": [
+        "Knee",
+        "Ligament"
+      ],
+      "anatomicalSystem": "MSK",
+      "surgeon": {
+        "min": 7500,
+        "max": 11400
+      },
+      "anaesthetist": {
+        "min": 1500,
+        "max": 2000
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SB710S",
+      "description": "Shoulder, Shoulder Soft Tissue Injury, Decompression With Cuff Repair",
+      "footnote": null,
+      "table": "5B",
+      "bodyParts": [
+        "Shoulder",
+        "Joint"
+      ],
+      "anatomicalSystem": "MSK",
+      "surgeon": {
+        "min": 9700,
+        "max": 13500
+      },
+      "anaesthetist": {
+        "min": 1800,
+        "max": 2400
+      },
+      "hospital": [
+        {
+          "careSetting": "inpatient",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 13800,
+            "max": 18800
+          },
+          "averageLengthOfStayDays": 1,
+          "note": "Most cases involve the use of implants and is included in the fee benchmark."
+        }
+      ]
+    },
+    {
+      "tospCode": "SB711S",
+      "description": "Shoulder, Shoulder Soft Tissue Injury, Decompression With Cuff Repair & Excision Of Distal Clavicle",
+      "footnote": null,
+      "table": "5C",
+      "bodyParts": [
+        "Shoulder",
+        "Bone"
+      ],
+      "anatomicalSystem": "MSK",
+      "surgeon": {
+        "min": 9600,
+        "max": 13800
+      },
+      "anaesthetist": {
+        "min": 1900,
+        "max": 2500
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SB715K",
+      "description": "Knee, Meniscus/Cartilage, MIS Meniscal Repair",
+      "footnote": null,
+      "table": "5A",
+      "bodyParts": [
+        "Knee",
+        "Joint"
+      ],
+      "anatomicalSystem": "MSK",
+      "surgeon": {
+        "min": 7200,
+        "max": 10500
+      },
+      "anaesthetist": {
+        "min": 1200,
+        "max": 1600
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SB718K",
+      "description": "Knee, Therapeutic Arthroscopy, With/Without Synovectomy",
+      "footnote": null,
+      "table": "4A",
+      "bodyParts": [
+        "Knee",
+        "Joint"
+      ],
+      "anatomicalSystem": "MSK",
+      "surgeon": {
+        "min": 6400,
+        "max": 8400
+      },
+      "anaesthetist": {
+        "min": 1100,
+        "max": 1400
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SB808K",
+      "description": "Knee, Various Lesions, Meniscectomy With/Without Arthroscopy",
+      "footnote": null,
+      "table": "4A",
+      "bodyParts": [
+        "Knee",
+        "Joint"
+      ],
+      "anatomicalSystem": "MSK",
+      "surgeon": {
+        "min": 5400,
+        "max": 7800
+      },
+      "anaesthetist": {
+        "min": 1300,
+        "max": 1800
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SF702C",
+      "description": "Colon, Colonoscopy, Fibreoptic With/Without Biopsy",
+      "footnote": null,
+      "table": "2C",
+      "bodyParts": [
+        "Intestine"
+      ],
+      "anatomicalSystem": "Digestive",
+      "surgeon": {
+        "min": 1200,
+        "max": 1800
+      },
+      "anaesthetist": {
+        "min": 550,
+        "max": 800
+      },
+      "hospital": [
+        {
+          "careSetting": "day-surgery",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 800,
+            "max": 1300
+          },
+          "averageLengthOfStayDays": 1,
+          "note": null
+        }
+      ]
+    },
+    {
+      "tospCode": "SF703C",
+      "description": "Colon, Colonoscopy (Screening), Fibreoptic With/Without Biopsy",
+      "footnote": null,
+      "table": "2C",
+      "bodyParts": [
+        "Colon"
+      ],
+      "anatomicalSystem": "Digestive",
+      "surgeon": {
+        "min": 1200,
+        "max": 1800
+      },
+      "anaesthetist": {
+        "min": 550,
+        "max": 800
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SF704C",
+      "description": "Colon, Colonoscopy, Fibreoptic With Removal Of Polyp(s) (Single Or Multiple Less Than 1cm), With/Without Haemostasis",
+      "footnote": "To Allow Repeat Procedures For Remnant Polyps To Be Coded Under SF704C (With Polypectomy) Or SF702C (If No Other Procedure Done). Haemostasis Includes Adrenaline Injection, Clip(s) Application, Argon Plasma Coagulation, And Haemospray.",
+      "table": "3A",
+      "bodyParts": [
+        "Colon"
+      ],
+      "anatomicalSystem": "Digestive",
+      "surgeon": {
+        "min": 1700,
+        "max": 2400
+      },
+      "anaesthetist": {
+        "min": 550,
+        "max": 800
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SF706C",
+      "description": "Colon, Colonoscopy (Screening), Fibreoptic With Removal Of Polyp(s) (Single Or Multiple Less Than 1cm), With/Without Haemostasis",
+      "footnote": "Haemostasis Includes Adrenaline Injection, Clip(s) Application, Argon Plasma Coagulation, And Haemospray.",
+      "table": "3A",
+      "bodyParts": [
+        "Colon"
+      ],
+      "anatomicalSystem": "Digestive",
+      "surgeon": {
+        "min": 1700,
+        "max": 2400
+      },
+      "anaesthetist": {
+        "min": 550,
+        "max": 800
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SF721A",
+      "description": "Anus, Haemorrhoids, Transanal Haemorrhoidal Dearterialisation (THD)",
+      "footnote": null,
+      "table": "2C",
+      "bodyParts": [
+        "Anus"
+      ],
+      "anatomicalSystem": "Digestive",
+      "surgeon": {
+        "min": 2200,
+        "max": 3400
+      },
+      "anaesthetist": {
+        "min": 700,
+        "max": 1000
+      },
+      "hospital": []
+    },
+    {
+      "tospCode": "SF836A",
+      "description": "Anus, Haemorrhoids, Haemorrhoidectomy With Or Without Sigmoidoscopy",
+      "footnote": null,
+      "table": "2C",
+      "bodyParts": [
+        "Anus"
+      ],
+      "anatomicalSystem": "Digestive",
+      "surgeon": {
+        "min": 3000,
+        "max": 3800
+      },
+      "anaesthetist": {
+        "min": 700,
+        "max": 1000
+      },
+      "hospital": [
+        {
+          "careSetting": "day-surgery",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 3000,
+            "max": 4300
+          },
+          "averageLengthOfStayDays": 1,
+          "note": null
+        },
+        {
+          "careSetting": "inpatient",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 4800,
+            "max": 7500
+          },
+          "averageLengthOfStayDays": 1,
+          "note": null
+        }
+      ]
+    },
+    {
+      "tospCode": "SF837A",
+      "description": "Anus, Haemorrhoids, Stapled Haemorrhoidectomy",
+      "footnote": null,
+      "table": "3A",
+      "bodyParts": [
+        "Anus"
+      ],
+      "anatomicalSystem": "Digestive",
+      "surgeon": {
+        "min": 3400,
+        "max": 4200
+      },
+      "anaesthetist": {
+        "min": 700,
+        "max": 1000
+      },
+      "hospital": [
+        {
+          "careSetting": "day-surgery",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 4300,
+            "max": 5100
+          },
+          "averageLengthOfStayDays": 1,
+          "note": null
+        },
+        {
+          "careSetting": "inpatient",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 6300,
+            "max": 7500
+          },
+          "averageLengthOfStayDays": 1,
+          "note": null
+        }
+      ]
+    },
+    {
+      "tospCode": "SL807L",
+      "description": "Lens, Cataract, Extraction With Intra-Ocular Lens Implant (Bilateral)",
+      "footnote": null,
+      "table": "5A",
+      "bodyParts": [
+        "Eye"
+      ],
+      "anatomicalSystem": "Eye",
+      "surgeon": {
+        "min": 4800,
+        "max": 6700
+      },
+      "anaesthetist": {
+        "min": 850,
+        "max": 1400
+      },
+      "hospital": [
+        {
+          "careSetting": "day-surgery",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 3700,
+            "max": 8700
+          },
+          "averageLengthOfStayDays": 1,
+          "note": null
+        }
+      ]
+    },
+    {
+      "tospCode": "SL808L",
+      "description": "Lens, Cataract, Extraction With Intra-Ocular Lens Implant (Unilateral Left)",
+      "footnote": null,
+      "table": "4A",
+      "bodyParts": [
+        "Eye"
+      ],
+      "anatomicalSystem": "Eye",
+      "surgeon": {
+        "min": 2900,
+        "max": 4400
+      },
+      "anaesthetist": {
+        "min": 550,
+        "max": 900
+      },
+      "hospital": [
+        {
+          "careSetting": "day-surgery",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 2600,
+            "max": 4700
+          },
+          "averageLengthOfStayDays": 1,
+          "note": "Most cases involve the use of implants and is included in the fee Benchmark."
+        }
+      ]
+    },
+    {
+      "tospCode": "SL809L",
+      "description": "Lens, Cataract, Extraction With Intra-Ocular Lens Implant (Unilateral Right)",
+      "footnote": null,
+      "table": "4A",
+      "bodyParts": [
+        "Eye"
+      ],
+      "anatomicalSystem": "Eye",
+      "surgeon": {
+        "min": 2900,
+        "max": 4400
+      },
+      "anaesthetist": {
+        "min": 550,
+        "max": 900
+      },
+      "hospital": [
+        {
+          "careSetting": "day-surgery",
+          "patientType": "All (Adults & Paediatric)",
+          "fee": {
+            "min": 2600,
+            "max": 4700
+          },
+          "averageLengthOfStayDays": 1,
+          "note": "Most cases involve the use of implants and is included in the fee benchmark."
+        }
+      ]
+    }
+  ],
+  "inpatientAttendance": [
+    {
+      "wardType": "General Ward",
+      "officeHoursPerDay": {
+        "min": 210,
+        "max": 420
+      },
+      "afterOfficeBeforeMidnightPerVisit": {
+        "min": 210,
+        "max": 320
+      },
+      "afterMidnightPerVisit": {
+        "min": 320,
+        "max": 420
+      }
+    },
+    {
+      "wardType": "High Dependency Unit",
+      "officeHoursPerDay": {
+        "min": 260,
+        "max": 530
+      },
+      "afterOfficeBeforeMidnightPerVisit": {
+        "min": 260,
+        "max": 370
+      },
+      "afterMidnightPerVisit": {
+        "min": 370,
+        "max": 530
+      }
+    },
+    {
+      "wardType": "Intensive Care Unit (Lower intensity ICU cases)",
+      "officeHoursPerDay": {
+        "min": 320,
+        "max": 630
+      },
+      "afterOfficeBeforeMidnightPerVisit": {
+        "min": 320,
+        "max": 480
+      },
+      "afterMidnightPerVisit": {
+        "min": 480,
+        "max": 630
+      }
+    }
+  ]
+}

@@ -2,18 +2,19 @@
  * Converts MOH's fee benchmarks workbook into validated JSON:
  *   shared/data/generated/benchmarks.json  every procedure with surgeon, anaesthetist and
  *                                          hospital fee ranges, plus inpatient attendance fees
- *   shared/data/generated/tosp-index.json  the slice the on-device procedure search needs
+ * With --sample it instead writes shared/data/sample/benchmarks.sample.json: the demo procedures
+ * only, committed so a fresh clone runs without the workbook.
  *
- * Usage: npm run import:benchmarks [-- path/to/workbook.xlsx]
- * The output is git-ignored and rebuilt from the workbook (see the data note in the README).
+ * Usage: npm run import:benchmarks [-- --sample] [-- path/to/workbook.xlsx]
+ * The workbook is not in the repo; download it from MOH into data/raw/ (see the README).
+ * MOH data is used under the Singapore Open Data Licence v1.0.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as XLSX from 'xlsx';
 import {
   benchmarksFileSchema,
-  tospIndexSchema,
   type BenchmarksFile,
   type FeeRange,
   type ProcedureBenchmark,
@@ -23,8 +24,39 @@ type Cell = string | number | null;
 type Row = Cell[];
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const defaultWorkbook = join(repoRoot, 'data', 'raw', 'moh-fee-benchmarks-2026-11-30.xlsx');
+const rawDir = join(repoRoot, 'data', 'raw');
 const outputDir = join(repoRoot, 'shared', 'data', 'generated');
+const sampleFile = join(repoRoot, 'shared', 'data', 'sample', 'benchmarks.sample.json');
+
+/** The demo procedures, plus the alternatives the search tests accept for them. */
+const SAMPLE_CODES: readonly string[] = [
+  'SF836A',
+  'SF837A',
+  'SF721A',
+  'SB718K',
+  'SB808K',
+  'SB700K',
+  'SB715K',
+  'SL807L',
+  'SL808L',
+  'SL809L',
+  'SB710S',
+  'SB711S',
+  'SF702C',
+  'SF703C',
+  'SF704C',
+  'SF706C',
+];
+
+/** The newest MOH workbook in data/raw, by the download date in its filename. */
+function findWorkbook(): string | null {
+  if (!existsSync(rawDir)) return null;
+  const newest = readdirSync(rawDir)
+    .filter((name) => /^moh-fee-benchmarks-\d{4}-\d{2}-\d{2}\.xlsx$/.test(name))
+    .sort()
+    .at(-1);
+  return newest === undefined ? null : join(rawDir, newest);
+}
 
 function readRows(workbook: XLSX.WorkBook, sheetName: string): Row[] {
   const sheet = workbook.Sheets[sheetName];
@@ -167,8 +199,7 @@ function parseAttendance(rows: Row[]): BenchmarksFile['inpatientAttendance'] {
     }));
 }
 
-function main(): void {
-  const workbookPath = process.argv[2] ?? defaultWorkbook;
+function parseWorkbook(workbookPath: string): BenchmarksFile {
   const downloadedOn = /(\d{4}-\d{2}-\d{2})/.exec(basename(workbookPath))?.[1];
   if (downloadedOn === undefined) {
     throw new Error(
@@ -176,12 +207,11 @@ function main(): void {
     );
   }
   const workbook = XLSX.read(readFileSync(workbookPath), { type: 'buffer' });
-
   const procedures = parseSurgeonAndAnaesthetist(readRows(workbook, 'Surg & Ana Single TOSP FB'));
   const byCode = new Map(procedures.map((procedure) => [procedure.tospCode, procedure]));
   addHospitalBenchmarks(readRows(workbook, 'Surg Hospital Single TOSP FB'), byCode);
 
-  const benchmarks = benchmarksFileSchema.parse({
+  return benchmarksFileSchema.parse({
     source: {
       file: `data/raw/${basename(workbookPath)}`,
       publisher: 'Ministry of Health, Singapore',
@@ -192,25 +222,57 @@ function main(): void {
     procedures,
     inpatientAttendance: parseAttendance(readRows(workbook, 'Inpatient Attendance FB')),
   } satisfies BenchmarksFile);
+}
 
-  const index = tospIndexSchema.parse(
-    benchmarks.procedures.map(({ tospCode, description, table, bodyParts, hospital }) => ({
-      code: tospCode,
-      description,
-      table,
-      bodyParts,
-      common: hospital.length > 0,
-    })),
+function writeSample(benchmarks: BenchmarksFile): void {
+  const procedures = benchmarks.procedures.filter((procedure) =>
+    SAMPLE_CODES.includes(procedure.tospCode),
   );
+  const missing = SAMPLE_CODES.filter(
+    (code) => !procedures.some((procedure) => procedure.tospCode === code),
+  );
+  if (missing.length > 0) {
+    throw new Error(`Sample codes missing from the workbook: ${missing.join(', ')}`);
+  }
+  mkdirSync(dirname(sampleFile), { recursive: true });
+  writeFileSync(
+    sampleFile,
+    `${JSON.stringify({ ...benchmarks, procedures }, null, 2)}
+`,
+  );
+  console.log(`Wrote ${String(procedures.length)} sample procedures to ${sampleFile}`);
+}
 
+function writeGenerated(benchmarks: BenchmarksFile): void {
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, 'benchmarks.json'), `${JSON.stringify(benchmarks)}\n`);
-  writeFileSync(join(outputDir, 'tosp-index.json'), `${JSON.stringify(index)}\n`);
-
+  writeFileSync(
+    join(outputDir, 'benchmarks.json'),
+    `${JSON.stringify(benchmarks)}
+`,
+  );
   const withHospital = benchmarks.procedures.filter((procedure) => procedure.hospital.length > 0);
   console.log(
     `Imported ${String(benchmarks.procedures.length)} procedures (${String(withHospital.length)} with hospital fees) and ${String(benchmarks.inpatientAttendance.length)} attendance rows into ${outputDir}`,
   );
+}
+
+function main(): void {
+  const args = process.argv.slice(2);
+  const sampleOnly = args.includes('--sample');
+  const workbookPath = args.find((arg) => !arg.startsWith('--')) ?? findWorkbook();
+  if (workbookPath === null) {
+    // A fresh clone has no workbook; the app then uses the committed sample and Firestore.
+    console.warn(
+      'No MOH workbook in data/raw/, so the full benchmarks were not built. The app will use the committed sample (and Firestore when signed in). To build them, download the fee benchmarks Excel from MOH as data/raw/moh-fee-benchmarks-YYYY-MM-DD.xlsx (see the README).',
+    );
+    return;
+  }
+  const benchmarks = parseWorkbook(workbookPath);
+  if (sampleOnly) {
+    writeSample(benchmarks);
+  } else {
+    writeGenerated(benchmarks);
+  }
 }
 
 main();

@@ -34,14 +34,27 @@ AI Logic has App Check enforced, so local development uses the debug provider:
 
 ## Data sources
 
-| Data                                                                    | Source                                                                                                                                                                                          | Date                   | In the repo                                                                                      |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
-| Surgeon, anaesthetist, hospital and inpatient attendance fee benchmarks | [MOH hospital bills and fee benchmarks](https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/hospital-bills-and-fee-benchmarks/) (Excel, excludes GST)                             | Downloaded 2026-11-30  | `data/raw/`; converted by [data/scripts/import-benchmarks.ts](data/scripts/import-benchmarks.ts) |
-| Median bills per hospital and ward, 6 demo procedures                   | MOH TOSP bill information pages, for example [SF836A](https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/cost-financing/tosp-sf836a-bill-information/) (2023 bills, include GST) | Transcribed 2026-11-30 | [data/raw/bills/](data/raw/bills)                                                                |
-| MediShield Life, MediSave and rider rules                               | CPF and MOH pages linked on each figure                                                                                                                                                         | Verified 2026-11-30    | [shared/rules/rules.v1.json](shared/rules/rules.v1.json)                                         |
+> Source: Ministry of Health, Singapore — fee benchmarks and bill amount information. Used under the [Singapore Open Data Licence v1.0](https://data.gov.sg/open-data-licence).
 
-`npm run data:build` regenerates `shared/data/generated/` from the workbook; `npm run upload -w data` loads Firestore (admin credentials needed). MOH data © Ministry of Health, Singapore.
+| Data                                                                    | Source                                                                                                                                                                                          | Date                   | Where it lives                                                                                                   |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Surgeon, anaesthetist, hospital and inpatient attendance fee benchmarks | [MOH hospital bills and fee benchmarks](https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/hospital-bills-and-fee-benchmarks/) (Excel, excludes GST)                             | Downloaded 2026-11-30  | Full set in Firestore; a 16-procedure sample in [shared/data/sample/](shared/data/sample/benchmarks.sample.json) |
+| Median bills per hospital and ward, 6 demo procedures                   | MOH TOSP bill information pages, for example [SF836A](https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/cost-financing/tosp-sf836a-bill-information/) (2023 bills, include GST) | Transcribed 2026-11-30 | [data/raw/bills/](data/raw/bills) and Firestore                                                                  |
+| MediShield Life, MediSave and rider rules                               | CPF and MOH pages linked on each figure                                                                                                                                                         | Verified 2026-11-30    | [shared/rules/rules.v1.json](shared/rules/rules.v1.json)                                                         |
+
+The app reads the full benchmarks from Firestore when signed in, and falls back to bundled data: the full set if the build had the workbook, otherwise the committed sample. A fresh clone runs without the workbook.
+
+**Rebuilding the full data (optional).** The MOH workbook is not stored in this repo.
+
+1. Download the fee benchmarks Excel from the [MOH page](https://www.moh.gov.sg/managing-expenses/bills-and-fee-benchmarks/hospital-bills-and-fee-benchmarks/).
+2. Save it as `data/raw/moh-fee-benchmarks-YYYY-MM-DD.xlsx`, with the download date (git-ignored).
+3. Run `npm run data:build` to write `shared/data/generated/` (git-ignored). Add `-w data -- --sample` to `npm run import:benchmarks` to refresh the committed sample instead.
+4. To refresh Firestore, set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account key outside the repo (or run `gcloud auth application-default login`), then run `npm run upload -w data`. Never commit the key; `*-firebase-adminsdk-*.json` is git-ignored.
+
+## Disclaimer
+
+Recova is an independent tool. It is not affiliated with or endorsed by MOH, CPF or any insurer. Estimates only; not financial, medical or insurance advice.
 
 ## License
 
-[Apache-2.0](LICENSE). Estimates only; not financial, medical or insurance advice.
+Code: [Apache-2.0](LICENSE). MOH data: [Singapore Open Data Licence v1.0](https://data.gov.sg/open-data-licence).

@@ -1,5 +1,5 @@
 /**
- * The one place Firebase is initialised: App, App Check, Anonymous Auth and AI Logic.
+ * The one place Firebase is initialised: App, App Check, Anonymous Auth, Firestore and AI Logic.
  *
  * App Check is initialised before anything else talks to Firebase, because AI Logic
  * has App Check enforcement turned on and rejects calls without a valid token.
@@ -13,6 +13,7 @@ import {
   type AppCheck,
 } from 'firebase/app-check';
 import { getAuth, signInAnonymously, type User } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 // Public web config. The API key is restricted to localhost:5173 and the hosting domains.
 const firebaseConfig = {
@@ -66,5 +67,8 @@ export async function ensureAnonymousUser(): Promise<User> {
   const credential = await signInAnonymously(auth);
   return credential.user;
 }
+
+/** Read-only MOH benchmark and bill data (see firestore.rules). */
+export const firestore = getFirestore(firebaseApp);
 
 export const ai = getAI(firebaseApp, { backend: new GoogleAIBackend() });

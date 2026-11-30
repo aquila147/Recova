@@ -161,3 +161,9 @@ vite.config.ts.timestamp-*
 
 # Generated from data/raw by npm run data:build
 shared/data/generated/
+
+# MOH workbook: download it yourself (see README); not redistributed here
+data/raw/*.xlsx
+
+# Firebase Admin service-account keys
+*-firebase-adminsdk-*.json
