@@ -2,7 +2,7 @@
 
 **Know what you'll really pay before surgery.** Recova reads your Singapore Integrated Shield Plan policy and your hospital quote on your device, works the bill through MediShield Life, your Shield plan, your rider and MediSave with exact code, and checks every fee against MOH's own benchmarks. Your name, NRIC, diagnosis and policy number never leave your device.
 
-**Live demo: https://recova-d0036.web.app** · Built for #BuildHybridAI 2026 with Firebase AI Logic.
+**Live demo: https://recova-d0036.web.app** · [Android app (preview)](#android-preview) · Built for #BuildHybridAI 2026 with Firebase AI Logic.
 
 ![Recova welcome screen: an example statement for an ACL reconstruction, with S$851 to pay in cash](docs/screenshots/welcome.jpg)
 
