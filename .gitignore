@@ -167,3 +167,6 @@ data/raw/*.xlsx
 
 # Firebase Admin service-account keys
 *-firebase-adminsdk-*.json
+
+# The reCAPTCHA v3 site key is public; production builds read it from here
+!web/.env.production

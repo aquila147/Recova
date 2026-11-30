@@ -48,7 +48,7 @@ const viteBin = join(
 execFileSync(process.execPath, [viteBin, 'build'], {
   cwd: webRoot,
   stdio: ['ignore', 'ignore', 'inherit'],
-  env: { ...process.env, VITE_RECAPTCHA_ENTERPRISE_SITE_KEY: 'dummy-site-key-for-leak-check' },
+  env: { ...process.env, VITE_RECAPTCHA_V3_SITE_KEY: 'dummy-site-key-for-leak-check' },
 });
 
 const tokens = knownDebugTokens();

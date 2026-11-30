@@ -16,6 +16,7 @@
     "prebuild": "npm run data:build",
     "build": "npm run build -w web",
     "check": "npm run data:build && npm run check -w data && npm run check -w web",
-    "format": "npm run format -w web && prettier --write data"
+    "format": "npm run format -w web && prettier --write data",
+    "deploy": "npm run build && npx firebase-tools deploy --only hosting"
   }
 }

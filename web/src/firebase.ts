@@ -9,7 +9,7 @@ import { initializeApp } from 'firebase/app';
 import {
   CustomProvider,
   initializeAppCheck,
-  ReCaptchaEnterpriseProvider,
+  ReCaptchaV3Provider,
   type AppCheck,
 } from 'firebase/app-check';
 import { getAuth, signInAnonymously, type User } from 'firebase/auth';
@@ -44,12 +44,14 @@ function initAppCheck(): AppCheck {
     });
   }
 
-  const siteKey = import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY;
+  // Production: reCAPTCHA v3 (free, no billing). The site key is public; the secret key lives
+  // only in the Firebase console's App Check settings.
+  const siteKey = import.meta.env.VITE_RECAPTCHA_V3_SITE_KEY;
   if (siteKey === undefined || siteKey === '') {
-    throw new Error('VITE_RECAPTCHA_ENTERPRISE_SITE_KEY must be set for production builds.');
+    throw new Error('VITE_RECAPTCHA_V3_SITE_KEY must be set for production builds.');
   }
   return initializeAppCheck(firebaseApp, {
-    provider: new ReCaptchaEnterpriseProvider(siteKey),
+    provider: new ReCaptchaV3Provider(siteKey),
     isTokenAutoRefreshEnabled: true,
   });
 }
