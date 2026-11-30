@@ -1034,6 +1034,51 @@
         "youPayBeforeMedisave": 3000,
         "assumptionCount": 1
       }
+    },
+    {
+      "name": "Demo: sample ACL documents (policy-1 + quote-1), new-design rider, panel, pre-authorised",
+      "source": "shared/fixtures/extraction policy-1.txt and quote-1.txt expected fields; hand-checked",
+      "input": {
+        "residency": "citizen",
+        "admission": {
+          "wardType": "private",
+          "days": 1,
+          "tospTable": "5C",
+          "charges": {
+            "hospital": 16200,
+            "surgeon": 9800,
+            "anaesthetist": 2100,
+            "attendance": 420
+          }
+        },
+        "coverage": {
+          "kind": "integrated-shield-plan",
+          "wardEntitlement": "private",
+          "deductible": 3500,
+          "coInsuranceRate": 0.1,
+          "outsideEntitlementProRation": null,
+          "nonPanelWithoutPreAuthProRation": 0.85,
+          "rider": {
+            "purchasedOn": "2026-05-04",
+            "riderDesign": null
+          }
+        },
+        "claim": {
+          "panelDoctor": true,
+          "preAuthorised": true
+        },
+        "medisaveBalance": null
+      },
+      "expected": {
+        "grossBill": 28520,
+        "medishieldLife": 0,
+        "integratedShieldPlan": 22518,
+        "rider": 1251,
+        "medisave": 3900,
+        "cash": 851,
+        "youPayBeforeMedisave": 4751,
+        "assumptionCount": 0
+      }
     }
   ]
 }
