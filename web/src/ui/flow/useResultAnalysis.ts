@@ -63,8 +63,13 @@ export function useResultAnalysis(
           label: 'Checked each fee against MOH benchmarks',
           detail:
             lookup.source === 'firestore'
-              ? `${tospCode} ranges fetched from Firestore, compared on this device.`
-              : `${tospCode} ranges from the copy built into the app${lookup.fallbackReason === null ? '' : ` (${lookup.fallbackReason})`}.`,
+              ? `${tospCode} ranges from Firestore (public MOH data), compared on this device.`
+              : [
+                  `${tospCode} ranges from the copy built into the app.`,
+                  lookup.fallbackReason?.replace(/\.$/, '').concat('.'),
+                ]
+                  .filter((part) => part !== undefined)
+                  .join(' '),
           engine: 'exact-code',
         });
       })

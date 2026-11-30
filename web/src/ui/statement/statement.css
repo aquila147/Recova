@@ -103,3 +103,64 @@
 .segment-ledger__row--total::after {
   border-bottom-color: transparent;
 }
+
+/*
+ * Fills: each segment differs by shade or pattern, not hue alone. Patterns are hatching, not
+ * decoration: they let the rider and MediSave read apart even in greyscale.
+ */
+.fill--medishield {
+  background: var(--segment-1);
+}
+
+.fill--plan {
+  background: var(--segment-2);
+}
+
+.fill--rider {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--segment-3) 0 3px,
+    var(--paper-raised) 3px 6px
+  );
+  box-shadow: inset 0 0 0 1px var(--segment-3);
+}
+
+.fill--medisave {
+  background:
+    radial-gradient(circle, var(--segment-3) 1.1px, transparent 1.4px) 0 0 / 6px 6px,
+    var(--paper-raised);
+  box-shadow: inset 0 0 0 1px var(--segment-4);
+}
+
+.fill--cash {
+  background: var(--accent);
+}
+
+.waterfall-bar--labelled {
+  height: 1.75rem;
+}
+
+.waterfall-bar__segment {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.waterfall-bar__label {
+  padding: 0 var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.waterfall-bar__segment--dark .waterfall-bar__label {
+  color: var(--on-accent);
+}
+
+.waterfall-bar__segment:not(.waterfall-bar__segment--dark) .waterfall-bar__label {
+  margin-left: var(--space-1);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-chip);
+  background: var(--paper-raised);
+}

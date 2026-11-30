@@ -36,7 +36,7 @@ async function fetchBenchmarkDocument(tospCode: string): Promise<unknown> {
     task: 'fetch-moh-benchmark',
     outcome: 'sent',
     payloadJson: JSON.stringify({ read: `benchmarks/${tospCode}` }),
-    reason: 'Public MOH data for one procedure code; nothing about you.',
+    reason: 'Public MOH data from Firestore, nothing about you.',
   });
   const timeout = new Promise<never>((_resolve, reject) => {
     setTimeout(() => {

@@ -16,8 +16,8 @@ function ExampleStatement() {
         </p>
       </header>
       <CashFigure result={DEMO_RESULT} size="hero" />
-      <WaterfallBar result={DEMO_RESULT} />
-      <SegmentLedger result={DEMO_RESULT} />
+      <WaterfallBar result={DEMO_RESULT} labelled />
+      <SegmentLedger result={DEMO_RESULT} hasShieldPlan />
       <p className="example-statement__footnote">
         From the fictional sample documents, worked through by the same calculator you will use.
       </p>
