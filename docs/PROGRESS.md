@@ -56,6 +56,15 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
   - Privacy receipt (`privacy/receipt.ts`, `privacy/session.ts`, `ui/receipt/ReceiptDrawer.tsx`): one timeline of on-device steps (each scrub and read, with the engine that did it: Gemini Nano, patterns or exact code; calculation; comparison; benchmark check) and every cloud call with its exact JSON and byte count. Opened from the brand-bar pill (which shows the live step count) as a native modal dialog. The summary reads "7 steps on this device · 1 sent to the cloud · 0 personal details shared" for the sample run; personal details are counted by re-scanning every sent payload against the session vault.
   - Offline: rules, the benchmark sample, bills and the TOSP search are bundled; pdf.js and its worker are preloaded into memory after load; Firestore reads are skipped when offline and time out after 2.5 s; an offline notice says what still works. Not offline: the future cloud chat (T6), procedure matching in the cloud (T4) and letters (T7).
 
+- **Review fixes and Phase 6 (cloud features).**
+  - Waterfall: Shield plan solid slate, rider hatched, MediSave dotted, cash teal; short labels on the bar where a segment is a fifth of it or more; the legend uses the same fills. With a Shield plan the first line reads "MediShield Life (included in your Shield plan)".
+  - Receipt: the Firestore read now succeeds against the uploaded data and is labelled "Public MOH data from Firestore, nothing about you"; the benchmark step says "SB701K ranges from Firestore (public MOH data), compared on this device". The doubled punctuation is gone.
+  - From 1024 px the result sits beside an aside with the compare cards (stacked) and the benchmark strips.
+  - T4 (`flow/procedureMatch.ts`, `ui/flow/useAutoMatch.ts`, `ai/tasks/cloudTasks.ts`, prompt `t4-match-procedure.v1.md`): a printed code or a clear local lead (25%) is used on the device with nothing sent; a close call sends only the procedure words and the five candidate codes through `sendToCloud()` (`PREFER_IN_CLOUD`), accepts only a candidate code, and shows the Cloud badge. Offline or on failure it keeps the local top match and says so. Live check: "knee keyhole ligament repair" was a close call and the cloud chose SB700K.
+  - T6 (`ask/askLogic.ts`, `ask/ruleFacts.ts`, `ui/ask/`, prompt `t6-answer-question.v1.md`): "Ask about your estimate" with the three suggested questions and free text (300 characters). Each turn is an `answer-question` payload (procedure code, ward, plan yes/no, rider design, panel and pre-authorisation flags, figures rounded to S$10) through the gate into an `ONLY_IN_CLOUD` chat whose system prompt carries the public rules from `rules.v1.json`. Answers are trimmed to under 120 words at a sentence and end with "Check with your insurer to confirm." Disabled offline with a reason. Live check: a real answer came back with the Cloud badge; repeating the suggestion used the saved answer; a question with an NRIC was blocked before sending.
+  - Quota: 10 questions per anonymous user per day (counted in this browser); suggested questions are cached per parameter set and do not count. 262 tests pass.
+  - T7 letters: skipped this round, as agreed.
+
 ## Decisions
 
 - Node 20.16 is installed, so tooling is pinned to Vite 6, Vitest 3, ESLint 9, TypeScript 5.9 (newest majors need Node 20.19+/22+). Firebase 13.4 prints Node 24 engine warnings; harmless for the browser bundle.
@@ -95,6 +104,9 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - Phase 5b: a Firestore benchmark read sends only the procedure code (for example `{"read":"benchmarks/SB701K"}`) and is listed in the receipt as a cloud call. One read per code per session; a refused read is not retried, an offline one is.
 - Phase 5b: public hospital scenarios treat the doctor as panel and pre-authorised (most Shield plans do for public hospitals) and say so on the cards; cards are labelled as facts, not recommendations.
 - Phase 5b: until the Firestore rules are deployed, the benchmark read is refused ("missing or insufficient permissions") and the bundled copy answers; the receipt says so.
+- Phase 6: the daily question limit is enforced in the browser, which a determined user could reset. The firm limit should be Firebase AI Logic's per-user rate limit in the console (see `MORNING.md`); Phase 7 can add it.
+- Phase 6: the T6 chat restarts whenever the anonymous parameters change, so answers never mix two estimates.
+- Phase 6: T4 runs only when the quote printed no TOSP code; the sample ACL quote prints SB701K, so the demo shows T4 with a quote that does not.
 - Approved for this scope; to show later as plain-English assumptions in the app's "How we calculated this" panel (Phase 5): ward versus surgical fee grouping, the $800 extra for the first two days, the rider cap only for panel or pre-authorised claims, and MediSave as one total limit.
 
 ## Needs you
@@ -109,4 +121,4 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 
 ## NEXT STEP
 
-You: deploy the Firestore rules and upload the data, run the on-device accuracy check, and try the offline check in Chrome (all in `MORNING.md`). Then Phase 6: T4 procedure matching (`PREFER_IN_CLOUD`), T6 questions (`ONLY_IN_CLOUD`) through `privacyGate.sendToCloud()`, every call visible in the receipt.
+Phase 7: deploy to Firebase Hosting with App Check on reCAPTCHA Enterprise (site key in `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`), add the hosting domain to the API key and App Check, set AI Logic per-user rate limits, finish the README for judges, record the video, and submit on Devpost as Web.

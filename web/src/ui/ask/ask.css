@@ -1,0 +1,120 @@
+.ask {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--ink);
+}
+
+.ask h3 {
+  font-size: var(--text-lg);
+}
+
+.ask__privacy,
+.ask__offline,
+.ask__count,
+.ask__cached {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.ask__offline {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--ink);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.ask__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ask__suggestion {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-panel);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ask__suggestion:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.ask__suggestion:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ask__conversation {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask__turn {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px dotted var(--rule-strong);
+}
+
+.ask__question {
+  margin: 0;
+  font-weight: var(--weight-strong);
+  font-size: var(--text-sm);
+}
+
+.ask__answer {
+  margin: 0;
+  font-family: var(--font-figures);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.ask__answer--waiting {
+  color: var(--ink-muted);
+}
+
+.ask__turn--refused .ask__answer {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--error);
+}
+
+.ask__form {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.ask__form textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-panel);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-md);
+  resize: vertical;
+}
+
+.ask__form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

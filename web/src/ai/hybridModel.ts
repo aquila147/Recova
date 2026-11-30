@@ -6,10 +6,16 @@ import { getGenerativeModel, type GenerativeModel, type InferenceMode } from 'fi
 import { ai } from '../firebase';
 import { CLOUD_MODEL_NAME, labelInference, type InferenceLabel } from './inferenceLabel';
 
-export function createHybridModel(mode: InferenceMode): GenerativeModel {
+export function createHybridModel(
+  mode: InferenceMode,
+  options: { systemInstruction?: string } = {},
+): GenerativeModel {
   return getGenerativeModel(ai, {
     mode,
-    inCloudParams: { model: CLOUD_MODEL_NAME },
+    inCloudParams:
+      options.systemInstruction === undefined
+        ? { model: CLOUD_MODEL_NAME }
+        : { model: CLOUD_MODEL_NAME, systemInstruction: options.systemInstruction },
   });
 }
 

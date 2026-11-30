@@ -1,13 +1,24 @@
 /**
  * Prompts live in shared/prompts/*.md (versioned, each with its schema and test cases) so every
- * platform uses the same wording. This pulls the ```prompt block out of one of those files.
+ * platform uses the same wording. This pulls a fenced block (```prompt by default) out of one.
  */
-export function extractPrompt(markdown: string): string {
-  const match = /```prompt\r?\n([\s\S]*?)\r?\n```/.exec(markdown);
-  if (match?.[1] === undefined) {
-    throw new Error('Prompt file has no ```prompt block.');
+const FENCE = '```';
+
+export function extractPrompt(markdown: string, block = 'prompt'): string {
+  const start =
+    markdown.indexOf(`${FENCE}${block}\n`) >= 0
+      ? markdown.indexOf(`${FENCE}${block}\n`) + FENCE.length + block.length + 1
+      : markdown.indexOf(`${FENCE}${block}\r\n`) >= 0
+        ? markdown.indexOf(`${FENCE}${block}\r\n`) + FENCE.length + block.length + 2
+        : -1;
+  if (start < 0) {
+    throw new Error(`Prompt file has no ${FENCE}${block} block.`);
   }
-  return match[1];
+  const end = markdown.indexOf(FENCE, start);
+  if (end < 0) {
+    throw new Error(`Prompt file's ${FENCE}${block} block is not closed.`);
+  }
+  return markdown.slice(start, end).replace(/\r?\n$/, '');
 }
 
 /** Fills {{NAME}} slots; every slot in the template must be given. */

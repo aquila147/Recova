@@ -43,3 +43,7 @@ npx firebase-tools deploy --only firestore:rules
 2. Open DevTools → Network → set throttling to **Offline** (or switch Wi-Fi off).
 3. The offline notice should appear. Run the sample flow (Try the sample ACL documents → Continue → Try the sample ACL quote → See what you'll pay). Reading, the result, the compare cards and the benchmark strips should all work.
 4. Open the privacy receipt from the pill: there should be no cloud call for the benchmark while offline.
+
+## 4. Firm per-user limit for questions (Phase 6)
+
+The app stops at 10 questions a day per browser, but a user could clear that. For a firm cap, in the Firebase console open **AI Logic → Settings** and set a per-user rate limit (requests per minute per user) for the Gemini Developer API. Anonymous Auth gives each visitor their own user.

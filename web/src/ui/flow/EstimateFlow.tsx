@@ -1,5 +1,6 @@
 import { useEffect, useRef, type Ref } from 'react';
 import { SAMPLE_DOCUMENTS } from '../../flow/demoCase';
+import { AskPanel } from '../ask/AskPanel';
 import { DocumentReaderPanel } from '../extraction/DocumentReaderPanel';
 import { ProcedureMatch } from './ProcedureMatch';
 import { ResultQuestions } from './ResultQuestions';
@@ -37,7 +38,7 @@ export function EstimateFlow({ ref }: { ref: Ref<HTMLElement> }) {
   return (
     <section ref={ref} className="estimate-flow" aria-labelledby="step-heading">
       <StepRail current={step} reachable={flow.reachable} onSelect={setStep} />
-      <div className="estimate-flow__panel">
+      <div className={`estimate-flow__panel${step === 3 ? ' estimate-flow__panel--wide' : ''}`}>
         <p className="section-number">Step {step} of 3</p>
         <h2 id="step-heading" ref={heading} tabIndex={-1}>
           {STEP_TITLES[step]}
@@ -105,6 +106,15 @@ export function EstimateFlow({ ref }: { ref: Ref<HTMLElement> }) {
           <>
             <ResultStep
               estimate={estimate}
+              ask={
+                estimate?.status === 'ready' ? (
+                  <AskPanel
+                    input={estimate.input}
+                    result={estimate.result}
+                    tospCode={estimate.tospCode}
+                  />
+                ) : null
+              }
               questions={
                 <ResultQuestions
                   residency={flow.residency}
