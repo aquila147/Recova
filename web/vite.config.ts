@@ -7,11 +7,11 @@ export default defineConfig(({ mode }) => {
   // AI Logic, so refuse to build one.
   if (mode === 'production') {
     const siteKey =
-      process.env.VITE_RECAPTCHA_V3_SITE_KEY ??
-      loadEnv(mode, process.cwd(), 'VITE_').VITE_RECAPTCHA_V3_SITE_KEY;
+      process.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY ??
+      loadEnv(mode, process.cwd(), 'VITE_').VITE_RECAPTCHA_ENTERPRISE_SITE_KEY;
     if (siteKey === undefined || siteKey === '') {
       throw new Error(
-        'Set VITE_RECAPTCHA_V3_SITE_KEY in web/.env.production before a production build.',
+        'Set VITE_RECAPTCHA_ENTERPRISE_SITE_KEY in web/.env.production before a production build.',
       );
     }
   }

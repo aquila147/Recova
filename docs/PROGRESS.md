@@ -65,6 +65,8 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
   - Quota: 10 questions per anonymous user per day (counted in this browser); suggested questions are cached per parameter set and do not count. 262 tests pass.
   - T7 letters: skipped this round, as agreed.
 
+- **Phase 7: Deploy.** Live at https://recova-d0036.web.app (Firebase Hosting serving `web/dist`, immutable asset caching, nosniff / strict-origin / permissions headers; `npm run deploy`). Production App Check uses reCAPTCHA Enterprise (Fraud Defense) with the public site key in `web/.env.production`; dev keeps the debug provider and the leak check keeps debug tokens out of builds. The app now signs in anonymously at start. Verified on the live site with cleared site storage: the sample flow shows S$851, the receipt shows the Firestore read succeeding, App Check exchange returns 200, a suggested question gets a Cloud answer, and the console has no errors. README rewritten for judges; Devpost draft in `docs/DEVPOST.md` (Chrome accuracy 98/100).
+
 ## Decisions
 
 - Node 20.16 is installed, so tooling is pinned to Vite 6, Vitest 3, ESLint 9, TypeScript 5.9 (newest majors need Node 20.19+/22+). Firebase 13.4 prints Node 24 engine warnings; harmless for the browser bundle.
@@ -107,6 +109,7 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - Phase 6: the daily question limit is enforced in the browser, which a determined user could reset. The firm limit should be Firebase AI Logic's per-user rate limit in the console (see `MORNING.md`); Phase 7 can add it.
 - Phase 6: the T6 chat restarts whenever the anonymous parameters change, so answers never mix two estimates.
 - Phase 6: T4 runs only when the quote printed no TOSP code; the sample ACL quote prints SB701K, so the demo shows T4 with a quote that does not.
+- Phase 7: classic reCAPTCHA v3 can no longer be registered in App Check, so production uses `ReCaptchaEnterpriseProvider` (Fraud Defense). `Referrer-Policy: strict-origin` keeps the referrer-restricted API key working.
 - Approved for this scope; to show later as plain-English assumptions in the app's "How we calculated this" panel (Phase 5): ward versus surgical fee grouping, the $800 extra for the first two days, the rider cap only for panel or pre-authorised claims, and MediSave as one total limit.
 
 ## Needs you
@@ -121,4 +124,4 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 
 ## NEXT STEP
 
-Phase 7: deploy to Firebase Hosting with App Check on reCAPTCHA Enterprise (site key in `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`), add the hosting domain to the API key and App Check, set AI Logic per-user rate limits, finish the README for judges, record the video, and submit on Devpost as Web.
+You: record the video (under 3 minutes, see the script in HANDOVER.md), add its link to the README and `docs/DEVPOST.md`, paste the Devpost description, and submit as Web before 6:00 AM SGT. Optional: set the AI Logic per-user rate limit (`MORNING.md` section 4).
