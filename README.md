@@ -58,6 +58,24 @@ npm run check      # data build, tsc --noEmit, ESLint, Prettier, Vitest, debug-t
 
 **Deploy.** `npm run deploy` builds with the public reCAPTCHA Enterprise site key in [web/.env.production](web/.env.production) and deploys to Firebase Hosting.
 
+## Android (preview)
+
+A minimal native app in [android/](android) reads a quote with Gemini Nano on the phone and works out the bill with the same rules as the web app. It uses the sample policy's terms and does not read policies yet.
+
+- **Where Firebase AI Logic is called:** [android/app/src/main/java/sg/recova/app/ai/OnDeviceReader.kt](android/app/src/main/java/sg/recova/app/ai/OnDeviceReader.kt). It uses `firebase-ai` and `firebase-ai-ondevice` with `InferenceMode.ONLY_ON_DEVICE` and calls `checkStatus`, `download` and `warmUp` at start. Personal details are removed by [RegexScrub.kt](android/app/src/main/java/sg/recova/app/privacy/RegexScrub.kt) before the model sees the text, and nothing goes to the cloud.
+- **Calculator:** [Waterfall.kt](android/app/src/main/java/sg/recova/app/calc/Waterfall.kt) is a port of `web/src/calc`. A JUnit test runs the same 26 shared fixtures and matches the web to the cent.
+- **Needs:** JDK 17, Android SDK platform 36 and build-tools, and a phone that supports Gemini Nano (for example a Pixel 9 or newer, or a Honor Magic 7 Pro). If Gemini Nano is unavailable, the form is pre-filled from labelled lines and the app says so.
+
+```powershell
+cd android; .\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+```powershell
+adb install -r app\build\outputs\apk\debug\app-debug.apk; adb shell am start -n sg.recova.app/.MainActivity
+```
+
+Debug builds use the App Check debug provider. Run `adb logcat -s DebugAppCheckProvider`, copy the debug secret it prints, and add it under App Check → Apps → the Android app → Manage debug tokens. `adb logcat -s Recova` shows the Gemini Nano status.
+
 ## Tests
 
 `npm run check` runs 262 tests, including:

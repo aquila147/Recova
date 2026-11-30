@@ -122,6 +122,11 @@ Spec: [HANDOVER.md](HANDOVER.md). Updated after every meaningful step.
 - MOH data licence: resolved (Open Data Licence v1.0, see Done).
 - The insurer-specific factors (for example the 85% non-panel pro-ration) are read from each user's policy, not the rules file.
 
+## Phase 9: Android (preview)
+
+- Done: Kotlin + Compose app in `android/` (sg.recova.app, registered in Firebase), calculator port passing all 26 shared fixtures, regex scrub port with tests, T3 on-device reading via `OnDeviceReader.kt`, result screen with SB701K checks, privacy receipt. Debug APK builds.
+- Not yet verified on the phone: adb does not see the Honor Magic 7 Pro (Windows shows the MTP device in an error state), so the Gemini Nano status and the App Check debug token are still to read.
+
 ## NEXT STEP
 
-You: record the video (under 3 minutes, see the script in HANDOVER.md), add its link to the README and `docs/DEVPOST.md`, paste the Devpost description, and submit as Web before 6:00 AM SGT. Optional: set the AI Logic per-user rate limit (`MORNING.md` section 4).
+You: fix the phone's USB connection (HONOR Suite driver, USB debugging and "ADB in charge-only mode", accept the RSA prompt) so `adb devices` lists it; then install the APK, check `adb logcat -s Recova` for the Gemini Nano status, and register the debug token from `adb logcat -s DebugAppCheckProvider`. Then record the video, add its link to the README and `docs/DEVPOST.md`, and submit before 6:00 AM SGT.
