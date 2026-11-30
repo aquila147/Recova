@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { HybridAnswer } from '../ai/hybridModel';
 import type { TextModel } from '../ai/structuredOutput';
-import { scrubPersonalData, splitIntoChunks } from './onDeviceScrub';
+import { splitIntoChunks } from '../ai/chunking';
+import { scrubPersonalData } from './onDeviceScrub';
 
 const ON_DEVICE = { location: 'on-device', modelName: 'Gemini Nano (Chrome built-in)' } as const;
 const CLOUD = { location: 'cloud', modelName: 'gemini-3.5-flash-lite' } as const;
@@ -87,10 +88,14 @@ describe('scrubPersonalData (T1)', () => {
   });
 
   it('reports a model that throws (for example, model not downloaded)', async () => {
-    const model: TextModel = { generate: () => Promise.reject(new Error('API not enabled')) };
+    const model: TextModel = {
+      generate: () =>
+        Promise.reject(new Error('AI: Local LanguageModel API not available (AI/api-not-enabled)')),
+    };
     const result = await scrubPersonalData(LETTER, model);
     expect(result.status).toBe('regex-only');
-    if (result.status === 'regex-only') expect(result.reason).toContain('API not enabled');
+    if (result.status === 'regex-only')
+      expect(result.reason).toMatch(/built-in AI is not available/);
   });
 });
 

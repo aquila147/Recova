@@ -1,0 +1,16 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL POLICY
+Pretend Assurance (fictional) | Certificate of Insurance
+
+Life Assured: Mock Personname Lee
+NRIC: T0212345C
+Address: 1 Nowhere Street #01-01 Singapore 999997
+Certificate No: CX-4401729
+
+Plan name: PretendShield Class A
+Plan type: Class A ward in public hospitals
+Annual deductible: S$3,500
+Co-insurance: 10% of the claimable amount after the deductible
+
+Riders attached
+Rider: PretendCare Rider
+Rider commencement date: 12/03/2019

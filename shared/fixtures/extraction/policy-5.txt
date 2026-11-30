@@ -1,0 +1,15 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL POLICY
+Example Shield Insurance Pte Ltd (fictional)
+POLICY SCHEDULE - RENEWAL
+
+Policyholder: Fictitious Personne Ong
+NRIC: S6612345G
+Mobile: 9876 5432
+Policy No: PL30551200
+
+Plan: Example Shield Plan P
+Ward entitlement: Private hospital
+Deductible: $3,500
+Co-insurance: 10%
+Rider: Example Total Care Rider
+Rider purchase date: 15 Dec 2025

@@ -1,0 +1,19 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL POLICY
+Example Shield Insurance Pte Ltd (fictional)
+INTEGRATED SHIELD PLAN - POLICY SCHEDULE
+
+Policyholder: Testa Fakename Binte Example
+NRIC: S9912345A
+Mailing Address: Blk 999 Imaginary Avenue 9 #99-99 Singapore 999999
+Policy No: PL20481937
+
+PLAN DETAILS
+Plan: Example Shield Plan P
+Ward entitlement: Private hospital
+Deductible (per policy year): $3,500
+Co-insurance: 10%
+
+RIDER
+Rider: Example Total Care Rider (new design)
+Rider start date: 4 May 2026
+Claims with a non-panel doctor and no pre-authorisation: we pay 85% of the eligible bill.

@@ -12,7 +12,12 @@ import { fileURLToPath } from 'node:url';
 const webRoot = fileURLToPath(new URL('..', import.meta.url));
 const distDir = join(webRoot, 'dist');
 const envFiles = ['.env', '.env.local', '.env.development', '.env.development.local'];
-const uuidPattern = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+const uuidPattern = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+// Libraries such as Zod embed the nil and max UUIDs in their validators; neither can be a token.
+const RESERVED_UUIDS = new Set([
+  '00000000-0000-0000-0000-000000000000',
+  'ffffffff-ffff-ffff-ffff-ffffffffffff',
+]);
 
 function knownDebugTokens() {
   const tokens = new Set();
@@ -52,7 +57,9 @@ for (const file of listFiles(distDir)) {
   const content = readFileSync(file, 'utf8');
   if (tokens.some((token) => content.includes(token))) {
     leaks.push(`${file}: contains the App Check debug token`);
-  } else if (uuidPattern.test(content)) {
+  } else if (
+    (content.match(uuidPattern) ?? []).some((uuid) => !RESERVED_UUIDS.has(uuid.toLowerCase()))
+  ) {
     leaks.push(`${file}: contains a UUID that may be a debug token`);
   }
 }
@@ -61,4 +68,6 @@ if (leaks.length > 0) {
   console.error(`Debug token leak check failed:\n${leaks.join('\n')}`);
   process.exit(1);
 }
-console.log(`Debug token leak check passed (${tokens.length} known token(s), no UUIDs in dist).`);
+console.log(
+  `Debug token leak check passed (${tokens.length} known token(s), no UUIDs in dist apart from the reserved nil/max).`,
+);

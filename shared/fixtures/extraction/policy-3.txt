@@ -1,0 +1,15 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL POLICY
+Example Shield Insurance Pte Ltd (fictional)
+POLICY SCHEDULE
+
+Insured: Sample Notreal Kumar
+NRIC: S7712345D
+Policy Number: ES-55120987
+
+Plan: Example Shield Plan B1
+Ward entitlement: Class B1 ward in public hospitals
+Deductible: $2,500 per policy year
+Co-insurance: 10%
+Rider: None
+
+Pro-ration if you stay in a ward above your entitlement: we pay 55% of the bill.

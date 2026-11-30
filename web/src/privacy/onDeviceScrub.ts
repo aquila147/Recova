@@ -4,6 +4,8 @@
  * "regex-only" so the app warns the user and asks consent before any cloud step.
  */
 import { z } from 'zod';
+import { splitIntoChunks } from '../ai/chunking';
+import { describeOnDeviceError } from '../ai/modelErrors';
 import { extractPrompt, fillPrompt } from '../ai/promptFile';
 import { generateStructured, type TextModel } from '../ai/structuredOutput';
 import type { InferenceLabel } from '../ai/inferenceLabel';
@@ -17,9 +19,6 @@ import {
 } from './regexScrub';
 
 const PROMPT_TEMPLATE = extractPrompt(promptMarkdown);
-
-/** Keeps each prompt well under Chrome's on-device input limit (about 9,216 tokens). */
-export const MAX_CHUNK_CHARACTERS = 6000;
 
 const spanList = z.array(z.string().max(200)).max(50);
 export const t1ResponseSchema = z.strictObject({
@@ -45,24 +44,6 @@ export type OnDeviceScrubResult =
       reason: string;
     };
 
-/** Splits on line breaks so no chunk exceeds the limit (a single overlong line is cut). */
-export function splitIntoChunks(text: string, maxCharacters = MAX_CHUNK_CHARACTERS): string[] {
-  const chunks: string[] = [];
-  let current = '';
-  for (const line of text.split(/\r?\n/)) {
-    for (let start = 0; start < Math.max(line.length, 1); start += maxCharacters) {
-      const piece = line.slice(start, start + maxCharacters);
-      if (current.length + piece.length + 1 > maxCharacters && current !== '') {
-        chunks.push(current);
-        current = '';
-      }
-      current = current === '' ? piece : `${current}\n${piece}`;
-    }
-  }
-  if (current.trim() !== '') chunks.push(current);
-  return chunks;
-}
-
 const KIND_BY_FIELD: Record<keyof z.infer<typeof t1ResponseSchema>, PersonalDataKind> = {
   names: 'name',
   addresses: 'address',
@@ -71,10 +52,6 @@ const KIND_BY_FIELD: Record<keyof z.infer<typeof t1ResponseSchema>, PersonalData
 
 function replaceAll(text: string, search: string, replacement: string): string {
   return text.split(search).join(replacement);
-}
-
-function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }
 
 export async function scrubPersonalData(
@@ -110,7 +87,7 @@ export async function scrubPersonalData(
         },
       );
     } catch (error: unknown) {
-      return regexOnly(`The on-device model could not run: ${errorMessage(error)}`);
+      return regexOnly(`${describeOnDeviceError(error)}, so only pattern-based scrubbing ran.`);
     }
     if (!result.ok) {
       return regexOnly(`The on-device scrub gave no usable answer: ${result.reason}`);

@@ -36,3 +36,19 @@ export async function generateText(model: GenerativeModel, prompt: string): Prom
     inference: labelInference(result.response.inferenceSource),
   };
 }
+
+/** Sends a prompt with one JPEG or PNG image; the SDK passes it to the on-device model. */
+export async function generateTextWithImage(
+  model: GenerativeModel,
+  prompt: string,
+  image: { mimeType: string; base64: string },
+): Promise<HybridAnswer> {
+  const result = await model.generateContent([
+    prompt,
+    { type: 'inlineData', inlineData: { mimeType: image.mimeType, data: image.base64 } },
+  ]);
+  return {
+    text: result.response.text(),
+    inference: labelInference(result.response.inferenceSource),
+  };
+}

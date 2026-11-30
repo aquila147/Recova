@@ -1,0 +1,15 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL QUOTE
+Pretend Medical Centre (fictional) - Day Surgery Estimate
+
+Name: Sample Notreal Kumar
+Contact: +65 8123 9876, sample.notreal@example.com
+
+Procedure: Colonoscopy with biopsy (SF702C)
+Care setting: Day surgery, private
+Your surgeon is not on your insurer's panel.
+Pre-authorisation: not obtained
+
+Hospital fees: $1,050.00
+Surgeon's fee: $1,450.00
+Anaesthesia fee: $650.00
+Total: $3,150.00

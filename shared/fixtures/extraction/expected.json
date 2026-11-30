@@ -1,0 +1,165 @@
+{
+  "description": "Fictional policy schedules and quotes with the fields T2/T3 should extract. null means the document does not say. Pair 1 is the demo: ACL reconstruction at a private hospital, private IP, new-design rider, panel doctor, pre-authorised.",
+  "cases": [
+    {
+      "file": "policy-1.txt",
+      "kind": "policy",
+      "expected": {
+        "planName": "Example Shield Plan P",
+        "wardEntitlement": "private",
+        "deductible": 3500,
+        "coInsuranceRate": 0.1,
+        "hasRider": true,
+        "riderStartDate": "2026-05-04",
+        "outsideEntitlementProRation": null,
+        "nonPanelWithoutPreAuthProRation": 0.85
+      }
+    },
+    {
+      "file": "quote-1.txt",
+      "kind": "quote",
+      "expected": {
+        "procedure": "Knee, MIS ACL reconstruction",
+        "tospCode": "SB701K",
+        "hospitalName": "Example Private Hospital",
+        "wardType": "private",
+        "lengthOfStayDays": 1,
+        "hospitalCharges": 16200,
+        "surgeonFee": 9800,
+        "anaesthetistFee": 2100,
+        "attendanceFee": 420,
+        "totalEstimate": 28520,
+        "panelDoctor": true,
+        "preAuthorised": true
+      }
+    },
+    {
+      "file": "policy-2.txt",
+      "kind": "policy",
+      "expected": {
+        "planName": "PretendShield Class A",
+        "wardEntitlement": "public-a",
+        "deductible": 3500,
+        "coInsuranceRate": 0.1,
+        "hasRider": true,
+        "riderStartDate": "2019-03-12",
+        "outsideEntitlementProRation": null,
+        "nonPanelWithoutPreAuthProRation": null
+      }
+    },
+    {
+      "file": "quote-2.txt",
+      "kind": "quote",
+      "expected": {
+        "procedure": "Knee, therapeutic arthroscopy",
+        "tospCode": "SB718K",
+        "hospitalName": "Example General Hospital",
+        "wardType": "public-a",
+        "lengthOfStayDays": 2,
+        "hospitalCharges": 5600,
+        "surgeonFee": 3200,
+        "anaesthetistFee": 900,
+        "attendanceFee": null,
+        "totalEstimate": 9700,
+        "panelDoctor": null,
+        "preAuthorised": null
+      }
+    },
+    {
+      "file": "policy-3.txt",
+      "kind": "policy",
+      "expected": {
+        "planName": "Example Shield Plan B1",
+        "wardEntitlement": "public-b1",
+        "deductible": 2500,
+        "coInsuranceRate": 0.1,
+        "hasRider": false,
+        "riderStartDate": null,
+        "outsideEntitlementProRation": 0.55,
+        "nonPanelWithoutPreAuthProRation": null
+      }
+    },
+    {
+      "file": "quote-3.txt",
+      "kind": "quote",
+      "expected": {
+        "procedure": "Colonoscopy with biopsy",
+        "tospCode": "SF702C",
+        "hospitalName": "Pretend Medical Centre",
+        "wardType": "day-private",
+        "lengthOfStayDays": 1,
+        "hospitalCharges": 1050,
+        "surgeonFee": 1450,
+        "anaesthetistFee": 650,
+        "attendanceFee": null,
+        "totalEstimate": 3150,
+        "panelDoctor": false,
+        "preAuthorised": false
+      }
+    },
+    {
+      "file": "policy-4.txt",
+      "kind": "policy",
+      "expected": {
+        "planName": "PretendShield Private",
+        "wardEntitlement": "private",
+        "deductible": 3500,
+        "coInsuranceRate": 0.1,
+        "hasRider": true,
+        "riderStartDate": "2026-04-01",
+        "outsideEntitlementProRation": null,
+        "nonPanelWithoutPreAuthProRation": 0.85
+      }
+    },
+    {
+      "file": "quote-4.txt",
+      "kind": "quote",
+      "expected": {
+        "procedure": "Cataract extraction with intra-ocular lens implant, right eye",
+        "tospCode": "SL809L",
+        "hospitalName": "Example Eye Hospital",
+        "wardType": "day-private",
+        "lengthOfStayDays": 1,
+        "hospitalCharges": 3200,
+        "surgeonFee": 3600,
+        "anaesthetistFee": 700,
+        "attendanceFee": null,
+        "totalEstimate": 7500,
+        "panelDoctor": true,
+        "preAuthorised": true
+      }
+    },
+    {
+      "file": "policy-5.txt",
+      "kind": "policy",
+      "expected": {
+        "planName": "Example Shield Plan P",
+        "wardEntitlement": "private",
+        "deductible": 3500,
+        "coInsuranceRate": 0.1,
+        "hasRider": true,
+        "riderStartDate": "2025-12-15",
+        "outsideEntitlementProRation": null,
+        "nonPanelWithoutPreAuthProRation": null
+      }
+    },
+    {
+      "file": "quote-5.txt",
+      "kind": "quote",
+      "expected": {
+        "procedure": "Haemorrhoidectomy",
+        "tospCode": "SF836A",
+        "hospitalName": "Example Private Hospital",
+        "wardType": "private",
+        "lengthOfStayDays": 1,
+        "hospitalCharges": 4900,
+        "surgeonFee": 3400,
+        "anaesthetistFee": 800,
+        "attendanceFee": 230,
+        "totalEstimate": 9330,
+        "panelDoctor": false,
+        "preAuthorised": false
+      }
+    }
+  ]
+}

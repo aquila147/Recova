@@ -1,0 +1,14 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL QUOTE
+Example General Hospital (fictional)
+Financial counselling - estimate of hospital bill
+
+Patient: Mock Personname Lee (T0212345C)
+
+Operation: Knee, therapeutic arthroscopy (SB718K)
+Ward class: Class A
+Length of stay: 2 days
+
+Estimated hospital charges ...................... $5,600
+Surgeon fee ......................................... $3,200
+Anaesthetist fee .................................... $900
+Estimated total .................................... $9,700

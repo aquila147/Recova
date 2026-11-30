@@ -1,0 +1,16 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL QUOTE
+Example Eye Hospital (fictional)
+ESTIMATE FOR DAY SURGERY
+
+Patient name: Imaginary Tan
+Date of birth: 3 July 1961
+
+Procedure: Cataract extraction with intra-ocular lens implant, right eye (SL809L)
+Admission type: Day surgery, private
+Panel specialist: Yes
+Pre-authorisation: approved
+
+Hospital charges: $3,200.00
+Surgeon fee: $3,600.00
+Anaesthetist fee: $700.00
+Estimated total: $7,500.00

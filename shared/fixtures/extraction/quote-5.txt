@@ -1,0 +1,17 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL QUOTE
+Example Private Hospital (fictional) - INPATIENT ESTIMATE
+
+Patient Name: Fictitious Personne Ong
+Address: 7 Makebelieve Road Singapore 999996
+
+Procedure: Haemorrhoidectomy (SF836A)
+Room type: 2-bed, private
+Expected stay: 1 day
+Doctor: non-panel surgeon
+Pre-authorisation: none
+
+Hospital charges: $4,900.00
+Surgeon fee: $3,400.00
+Anaesthetist fee: $800.00
+Daily attendance fee: $230.00
+Total: $9,330.00
