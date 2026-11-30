@@ -6,7 +6,7 @@
 
 ## Inspiration
 
-In Singapore a hospital bill passes through five layers before you pay cash: MediShield Life, an Integrated Shield Plan, often a rider, then MediSave. Each layer has its own deductible, co-insurance, pro-ration, caps and withdrawal limits. Private bills grew about 13% a year from 2019 to 2024, and the rider rules changed again: riders sold from 1 April 2026 no longer cover the plan deductible, and the co-payment cap rose from S$3,000 to S$6,000. Most people find out what they owe when the final bill arrives. We wanted a patient to see the real number before the operation, without handing their NRIC, diagnosis or policy to anyone.
+In Singapore a hospital bill passes through five layers before you pay cash: MediShield Life, an Integrated Shield Plan, often a rider, then MediSave. Each layer has its own deductible, co-insurance, pro-ration, caps and withdrawal limits. Average private hospital bills grew about 13% a year from 2019 to 2024 ([MOH parliamentary reply, 6 May 2026](https://www.moh.gov.sg/newsroom/data-on-private-hospital-bill-increases-that-can-be-attributed-to-doctors--professional-fees-rather-than-facility-fees/)), and the rider rules changed again: riders sold from 1 April 2026 no longer cover the plan deductible, and the co-payment cap rose from S$3,000 to S$6,000. Most people find out what they owe when the final bill arrives. We wanted a patient to see the real number before the operation, without handing their NRIC, diagnosis or policy to anyone.
 
 ## What it does
 
@@ -20,6 +20,8 @@ In Singapore a hospital bill passes through five layers before you pay cash: Med
 
 **The promise:** your name, NRIC, diagnosis and policy number never leave your device.
 
+**What does leave it, and only through the privacy gate:** on a close call when matching the procedure, the procedure words and five candidate MOH codes; when you ask a question, your question plus anonymous parameters (ward class, rider design, panel and pre-authorisation flags, procedure code, and figures rounded to S$10); and a read of public MOH benchmarks for the procedure code from Firestore. Each appears in the privacy receipt byte for byte.
+
 ## How we built it, and how we use Firebase AI Logic
 
 Recova routes each AI task by how sensitive its input is, not only by whether a model is available. Every call uses the Firebase AI Logic web SDK (`firebase/ai`) with hybrid inference.
@@ -32,16 +34,18 @@ Recova routes each AI task by how sensitive its input is, not only by whether a 
 | T4 Match the procedure | Procedure words + 5 MOH codes   | `PREFER_IN_CLOUD`, only on a close call | Anonymous; the cloud model is better at fuzzy wording               |
 | T6 Answer questions    | Anonymous parameters + question | `ONLY_IN_CLOUD` multi-turn chat         | Chat is not supported on-device; input is anonymous by construction |
 
+There is no T5: explanations of each waterfall line are written by exact code from the calculation and its CPF or MOH sources, so no AI task is needed.
+
 Key files: [`web/src/ai/hybridModel.ts`](https://github.com/aquila147/Recova/blob/main/web/src/ai/hybridModel.ts), [`web/src/ai/tasks/`](https://github.com/aquila147/Recova/tree/main/web/src/ai/tasks), [`web/src/privacy/privacyGate.ts`](https://github.com/aquila147/Recova/blob/main/web/src/privacy/privacyGate.ts).
 
 - **The privacy gate.** Every cloud call goes through one function, `sendToCloud()`. It validates the payload against a strict Zod allowlist (enums, numbers, MOH codes and a capped question, so document text cannot be sent by design), re-scans every string for NRIC, phone, email, postcode, policy numbers and any personal value already found on the device, records the exact JSON in the receipt, and only then sends. In tests, 600 fuzzed questions with hidden personal data were all blocked.
 - **Exact maths.** The calculator is deterministic TypeScript on integer cents, driven by `rules.v1.json`, where every rate has a CPF or MOH source and a verified date. It reproduces AIA's worked example exactly (S$200,000 bill, new rider, panel claim: S$9,500 out of pocket).
 - **"Null, never a guess".** T2 and T3 return JSON validated with Zod, retried once, and every number, date and code is checked against the document text; a value the document doesn't contain is dropped and the user asked to fill it in.
-- **App Check** protects AI Logic (reCAPTCHA v3 in production, debug tokens in development). **Anonymous Auth** gives each visitor a user for Firestore rules and the question limit. **Firestore** holds MOH's 2,179 procedure benchmarks and bill data, read-only for clients. **Firebase Hosting** serves the app.
+- **App Check** protects AI Logic (reCAPTCHA Enterprise in production, debug tokens in development). **Anonymous Auth** gives each visitor a user for Firestore rules and the question limit. **Firestore** holds MOH's 2,179 procedure benchmarks and bill data, read-only for clients. **Firebase Hosting** serves the app.
 
 ## Why hybrid
 
-The device understands your documents; the cloud reasons about anonymous patterns; exact code does the money. The privacy receipt shows it: a typical run reads _"7 steps on this device · 1 sent to the cloud · 0 personal details shared"_, where the one cloud call is `{"read":"benchmarks/SB701K"}`, a request for public MOH data. _(Add the receipt screenshot.)_
+The device understands your documents; the cloud reasons about anonymous patterns; exact code does the money. The privacy receipt shows it: a typical run reads _"7 steps on this device · 1 sent to the cloud · 0 personal details shared"_, where the one cloud call is `{"read":"benchmarks/SB701K"}`, a request for public MOH data. The receipt opens from the "Reads on your device" pill as a side panel: a summary line at the top, then a timeline where each step carries a badge saying what ran it (Gemini Nano, pattern matching or exact code, on this device), and each cloud call shows its exact JSON and size.
 
 ## Challenges
 
@@ -55,7 +59,14 @@ The device understands your documents; the cloud reasons about anonymous pattern
 - **98 of 100 fields** extracted correctly by Gemini Nano in Chrome across 5 fictional policies and 5 fictional quotes (target 90%).
 - **Zero personal fields sent** in every test run; the receipt proves it on screen.
 - Calculator verified against AIA's worked example and 25 more hand-worked cases; 262 automated tests in all.
-- Reading, the maths and the benchmarks keep working offline once the page has loaded.
+- Reading, the maths and the benchmarks keep working offline once the page has loaded. Cloud procedure matching (T4, only on close calls) and questions (T6) need a connection, and the app says so.
+
+## Limitations
+
+- Offline, benchmarks cover the 19 sample procedures built into the app; online, the full MOH list of 2,179 procedures comes from Firestore. Median bills are loaded for 7 demo procedures.
+- The rule set is simplified: one admission in a fresh policy year, MediSave as one total limit, and insurer-specific plan terms only where the user's own policy states them.
+- Singapore Citizens and Permanent Residents only; inpatient and day surgery only.
+- Estimates, not advice: Recova never recommends buying, dropping or switching a plan or hospital.
 
 ## What's next
 
