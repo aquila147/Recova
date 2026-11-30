@@ -176,8 +176,7 @@ describe('prefill', () => {
   it('reads the hospital name from a labelled line, not the label', async () => {
     const result = await extractDocument(
       QUOTE_READER,
-      { kind: 'text', text: 'Hospital: Example Private Hospital
-Surgeon fee: $9,800' },
+      { kind: 'text', text: 'Hospital: Example Private Hospital\nSurgeon fee: $9,800' },
       null,
     );
     expect(valuesOf(result).hospitalName).toBe('Example Private Hospital');
