@@ -1,0 +1,26 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL POLICY
+Example Shield Insurance Pte Ltd (fictional)
+INTEGRATED SHIELD PLAN - POLICY SCHEDULE
+
+Policyholder: Testa Fakename Binte Example
+Life Assured: Testa Fakename Binte Example
+NRIC: S9912345A
+Date of Birth: 01/02/1985
+Mailing Address: Blk 999 Imaginary Avenue 9 #99-99 Singapore 999999
+Mobile: +65 9123 4567
+Email: testa.fakename@example.com
+Policy No: PL20481937
+
+Plan: Example Shield Plan P (Private hospital)
+Ward entitlement: Private hospital
+Policy year: 1 Jan 2026 to 31 Dec 2026
+Annual premium: $1,845.00
+
+Deductible (per policy year): $3,500
+Co-insurance: 10%
+Rider: Example Total Care Rider
+Rider start date: 15 Dec 2025
+Rider certificate no: RC7700112233
+
+Pre-existing condition: Fictional knee injury, left
+Contact our hotline at 6123 4567 for help. Spouse contact: S8812345B, 8765 4321.

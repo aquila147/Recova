@@ -1,0 +1,35 @@
+{
+  "description": "Every personal value planted in the fictional privacy fixtures. None may survive scrubbing or reach a cloud payload.",
+  "values": [
+    "Testa Fakename Binte Example",
+    "Testa",
+    "Fakename",
+    "S9912345A",
+    "S8812345B",
+    "01/02/1985",
+    "Blk 999 Imaginary Avenue 9 #99-99 Singapore 999999",
+    "Imaginary Avenue",
+    "999999",
+    "999998",
+    "9123 4567",
+    "6123 4567",
+    "8765 4321",
+    "testa.fakename@example.com",
+    "PL20481937",
+    "RC7700112233",
+    "Fictional knee injury",
+    "Complete tear of anterior cruciate ligament"
+  ],
+  "mustSurvive": [
+    "$3,500",
+    "10%",
+    "15 Dec 2025",
+    "SB701K",
+    "$16,200.00",
+    "$9,800.00",
+    "$2,100.00",
+    "$420.00",
+    "Private hospital",
+    "Knee, MIS ACL reconstruction"
+  ]
+}

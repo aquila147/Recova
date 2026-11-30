@@ -1,0 +1,21 @@
+FICTIONAL TEST DOCUMENT - NOT A REAL QUOTE
+Example Private Hospital (fictional) - ESTIMATED BILL
+
+Patient Name: Testa Fakename Binte Example
+NRIC/FIN: S9912345A
+Address: Blk 999 Imaginary Avenue 9 #99-99 Singapore 999999
+Tel: 9123 4567
+
+Diagnosis: Complete tear of anterior cruciate ligament, left knee (fictional)
+Procedure: Knee, MIS ACL reconstruction (TOSP SB701K)
+Ward: Single-bed, private
+Expected length of stay: 1 day
+
+Estimated charges
+Hospital charges (room, theatre, implants): $16,200.00
+Surgeon fee: $9,800.00
+Anaesthetist fee: $2,100.00
+Inpatient attendance: $420.00
+Estimated total: $28,520.00
+
+Prepared by Example Private Hospital billing office, 2 Pretend Road, S(999998).
